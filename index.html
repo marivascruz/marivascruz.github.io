@@ -432,12 +432,12 @@
       /* Featured Gemini AI Agent Sites */
       .agent-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 26px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
         margin-top: 32px;
       }
 
-      @media (max-width: 920px) {
+      @media (max-width: 1080px) {
         .agent-grid {
           grid-template-columns: 1fr;
         }
@@ -466,6 +466,10 @@
 
       .agent-card.teal-accent:hover {
         border-color: rgba(45, 212, 191, 0.55);
+      }
+
+      .agent-card.gold-accent:hover {
+        border-color: rgba(250, 204, 21, 0.55);
       }
 
       .agent-banner {
@@ -975,15 +979,15 @@
           </svg>
           <div class="hero-stats">
             <div class="stat-box">
-              <div class="stat-val" style="color: #38bdf8">116 Hits</div>
-              <div class="stat-lbl">4-Axis Rare-Variant Meta-Regression (AF ≤ 0.001)</div>
+              <div class="stat-val" style="color: #38bdf8">137 Hits</div>
+              <div class="stat-lbl">IBD, Epilepsy &amp; Bipolar 4-Axis Meta-Regression</div>
             </div>
             <div class="stat-box">
               <div class="stat-val" style="color: #2dd4bf">813 Traits</div>
               <div class="stat-lbl">GRCh38 Sparse Polygenic Risk Atlas</div>
             </div>
             <div class="stat-box">
-              <div class="stat-val" style="color: #fde047">2 HD Videos</div>
+              <div class="stat-val" style="color: #fde047">3 HD Videos</div>
               <div class="stat-lbl">3Blue1Brown-Style 1080p Explainers</div>
             </div>
             <div class="stat-box">
@@ -1100,7 +1104,100 @@
             </div>
           </article>
 
-          <!-- CARD 2: POLYGENIC RISK ATLAS (PRS ANALYSIS) -->
+          <!-- CARD 2: BIPEX v2 BIPOLAR DISORDER META-REGRESSION -->
+          <article class="agent-card gold-accent">
+            <div class="agent-banner">
+              <svg
+                viewBox="0 0 480 128"
+                width="100%"
+                role="img"
+                aria-label="BipEx v2 Bipolar Disorder Bayesian Meta-Regression preview diagram"
+              >
+                <rect x="0" y="0" width="480" height="128" fill="#070b15" />
+                <text x="12" y="20" fill="#fde047" font-family="JetBrains Mono" font-size="10.5" font-weight="700">
+                  BipEx v2 • 64,435 Bipolar Cases vs. 168,101 Controls
+                </text>
+                <g transform="translate(12, 36)">
+                  <text x="0" y="10" fill="#facc15" font-family="JetBrains Mono" font-size="9.5" font-weight="700">ATP2A2* / SLC8A2*</text>
+                  <rect x="155" y="1" width="160" height="10" rx="5" fill="#1e293b" />
+                  <rect x="155" y="1" width="142" height="10" rx="5" fill="#facc15" />
+                  <text x="325" y="10" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">515× Ca²⁺ Triad</text>
+
+                  <text x="0" y="32" fill="#fb7185" font-family="JetBrains Mono" font-size="9.5" font-weight="700">NCOR1* / HDAC3*</text>
+                  <rect x="155" y="23" width="160" height="10" rx="5" fill="#1e293b" />
+                  <rect x="155" y="23" width="152" height="10" rx="5" fill="#fb7185" />
+                  <text x="325" y="32" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">451× Valproate</text>
+
+                  <text x="0" y="54" fill="#c084fc" font-family="JetBrains Mono" font-size="9.5" font-weight="700">RBM12* / GRM7*</text>
+                  <rect x="155" y="45" width="160" height="10" rx="5" fill="#1e293b" />
+                  <rect x="155" y="45" width="116" height="10" rx="5" fill="#c084fc" />
+                  <text x="325" y="54" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">Psychosis / Syn.</text>
+
+                  <text x="0" y="76" fill="#38bdf8" font-family="JetBrains Mono" font-size="9.5" font-weight="700">WNK2* / UPF1* / DGKB†</text>
+                  <rect x="155" y="67" width="160" height="10" rx="5" fill="#1e293b" />
+                  <rect x="155" y="67" width="96" height="10" rx="5" fill="#38bdf8" />
+                  <text x="325" y="76" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">GABA / NMD / Li⁺</text>
+                </g>
+              </svg>
+            </div>
+            <div class="agent-body">
+              <div class="agent-meta">
+                <span class="agent-tag badge-gold">Gemini AI Agent Site · Bipolar Exomes</span>
+                <span class="font-mono" style="font-size: 11px; color: #4ade80">● LIVE</span>
+              </div>
+              <h3 class="agent-title">BipEx v2 Bipolar Meta-Regression</h3>
+              <div class="agent-subtitle" style="color: var(--gold)">
+                8 New Germline Bipolar Risk Genes Missed by bipex.broadinstitute.org
+              </div>
+              <p class="agent-desc">
+                Applies our pseudocount-free Bayesian Beta-Binomial framework across 6.66M LD-pruned
+                BipEx v2 coding variants and 646 <code>(AN_case, AN_ctrl)</code> exposure strata.
+                Eliminates 3,340 frequentist false positives (<code>0 / 245</code> giant genes
+                survive) and uncovers <strong>8 new Bipolar risk genes</strong> (<code>ATP2A2</code>,
+                <code>NCOR1</code>, <code>RBM12</code>, <code>SLC8A2</code>, <code>GRM7</code>,
+                <code>WNK2</code>, <code>HDAC3</code>, <code>UPF1</code>) plus ultra-rare
+                lithium-pathway kinase <code>DGKB</code>—uniting directly into the
+                <strong>451× NCoR1–HDAC3 valproate complex</strong> and
+                <strong>515× neuronal Ca²⁺ pump</strong> axis.
+              </p>
+              <div class="kpi-pills">
+                <span class="kpi-pill">64.4k Cases / 168.1k Ctrl</span>
+                <span class="kpi-pill">0 / 245 Giant Genes</span>
+                <span class="kpi-pill">8 New + DGKB</span>
+                <span class="kpi-pill">10:40 3B1B HD Video</span>
+                <span class="kpi-pill">6-Page LaTeX PDF</span>
+              </div>
+              <div class="agent-actions">
+                <a
+                  href="https://marivascruz.github.io/bipex-bayesian-metaregression/"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn btn-sm"
+                  style="background: linear-gradient(135deg, #facc15, #f59e0b); color: #060913"
+                >
+                  Launch BipEx Site ↗
+                </a>
+                <a
+                  href="https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_betabinom_technical_report.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  LaTeX Report PDF ↗
+                </a>
+                <a
+                  href="https://github.com/marivascruz/bipex-bayesian-metaregression"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  GitHub Repo ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: POLYGENIC RISK ATLAS (PRS ANALYSIS) -->
           <article class="agent-card teal-accent">
             <div class="agent-banner">
               <svg
