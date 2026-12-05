@@ -1,0 +1,2 @@
+# Zero mandatory external dependencies (Python 3.9+ stdlib MCP JSON-RPC 2.0 runtime).
+# Optional: fastmcp>=2.0.0

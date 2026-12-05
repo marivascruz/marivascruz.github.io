@@ -1,0 +1,638 @@
+{
+  "schema": "paper2agent-registry/v1",
+  "hub_name": "Rivas Lab Paper2Agent Hub (Stanford DBDS)",
+  "hub_url": "https://marivascruz.github.io/#paper2agent",
+  "author": "Manuel A. Rivas",
+  "affiliation": "Department of Biomedical Data Science, Stanford University",
+  "inspired_by": "Paper2Agent (Miao & Zou, Stanford University; github.com/jmiao24/Paper2Agent)",
+  "updated_at": "2026-12-05T20:05:27Z",
+  "unified_mcp_server": {
+    "server_name": "rivas-lab-paper2agent",
+    "version": "1.0.0",
+    "protocol": "MCP (JSON-RPC 2.0 over stdio)",
+    "raw_script_url": "https://raw.githubusercontent.com/marivascruz/marivascruz.github.io/master/paper2agent/rivas_lab_mcp.py",
+    "zero_dependency_stdlib": true,
+    "one_line_claude_install": "mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/marivascruz.github.io/master/paper2agent/rivas_lab_mcp.py -o ~/.rivas-paper2agent/rivas_lab_mcp.py && claude mcp add rivas-lab-paper2agent --scope user -- python3 ~/.rivas-paper2agent/rivas_lab_mcp.py",
+    "tools": [
+      {
+        "name": "list_paper_agents",
+        "description": "List all five Rivas Lab agentic AI websites with Paper2Agent MCP support, manuscript PDFs, and endpoints."
+      },
+      {
+        "name": "get_paper_agent_details",
+        "description": "Return full Paper2Agent metadata, calibration headline stats, and standalone MCP install commands for one site."
+      },
+      {
+        "name": "search_gene_across_all_papers",
+        "description": "Synthesize evidence for a single gene across ALL FIVE Rivas Lab agentic AI websites simultaneously."
+      },
+      {
+        "name": "query_site_discoveries",
+        "description": "Query top discoveries or traits from any of the five Rivas Lab agentic AI websites."
+      },
+      {
+        "name": "inspect_3d_protein_pocket",
+        "description": "Inspect a spotlight protein's 3D AlphaFold pocket geometry, ligands, and top driving mutations from spatial-metaregression."
+      },
+      {
+        "name": "search_prs_trait_and_drivers",
+        "description": "Search the 813-Trait Polygenic Risk Atlas and optionally return top GRCh38 variant-level SNP drivers."
+      }
+    ],
+    "resources": [
+      {
+        "uri": "paper://rivas-lab/registry",
+        "name": "Rivas Lab Paper2Agent Registry"
+      },
+      {
+        "uri": "paper://rivas-lab/llms-txt",
+        "name": "Rivas Lab llms.txt Discovery Index"
+      }
+    ],
+    "prompts": [
+      {
+        "name": "cross_paper_gene_dossier",
+        "description": "Generate an integrated multi-paper dossier for a gene across 3D AlphaFold pockets, IBD/Epi25, Standing Height, BipEx v2, and 813-Trait PRS."
+      },
+      {
+        "name": "compare_spatial_vs_nonspatial_methods",
+        "description": "Compare non-spatial BBMR/BGMR versus 3D AlphaFold spatial sBBMR/sBGMR-RE across all four exome cohorts."
+      },
+      {
+        "name": "reproduce_rivas_lab_discovery",
+        "description": "Walk through reproducing headline findings from any of the five Rivas Lab agentic AI websites."
+      }
+    ],
+    "validation": {
+      "status": "PASSED",
+      "verified_at": "2026-12-05T20:05:27Z",
+      "self_test_checks": {
+        "n_paper_agents": 5,
+        "ptpn11_papers": [
+          "spatial-metaregression",
+          "height-bayesian-metaregression"
+        ],
+        "scn1a_papers": [
+          "spatial-metaregression",
+          "bayesian-betabinom-metaregression"
+        ],
+        "atp2a2_papers": [
+          "spatial-metaregression",
+          "bipex-bayesian-metaregression"
+        ],
+        "apoe_prs_traits": 18
+      }
+    }
+  },
+  "paper_agents": [
+    {
+      "schema": "paper2agent/v1",
+      "site_id": "spatial-metaregression",
+      "server_name": "spatial-metaregression-paper2agent",
+      "version": "1.0.0",
+      "protocol": "MCP (JSON-RPC 2.0 over stdio)",
+      "protocol_version": "2024-11-05",
+      "paper": {
+        "title": "Three-Dimensional Spatial Bayesian Meta-Regression on AlphaFold Structures Uncovers Missed Disease Signals",
+        "authors": [
+          "Manuel A. Rivas"
+        ],
+        "affiliation": "Department of Biomedical Data Science, Stanford University",
+        "preprint_id": "MEDRXIV/2026/369718",
+        "manuscript_pdf_url": "https://marivascruz.github.io/spatial-metaregression/docs/spatial_metaregression_manuscript.pdf",
+        "portal_url": "https://marivascruz.github.io/spatial-metaregression/",
+        "repository_url": "https://github.com/marivascruz/spatial-metaregression",
+        "package_url": "https://github.com/marivascruz/sbmr"
+      },
+      "entrypoint": {
+        "language": "python3",
+        "script": "paper2agent/src/spatial_metaregression_mcp.py",
+        "raw_script_url": "https://raw.githubusercontent.com/marivascruz/spatial-metaregression/main/paper2agent/src/spatial_metaregression_mcp.py",
+        "zero_dependency_stdlib": true,
+        "claude_mcp_add": "claude mcp add spatial-metaregression-paper2agent --scope user -- python3 /path/to/spatial-metaregression/paper2agent/src/spatial_metaregression_mcp.py",
+        "one_line_remote_install": "mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/spatial-metaregression/main/paper2agent/src/spatial_metaregression_mcp.py -o ~/.rivas-paper2agent/spatial_metaregression_mcp.py && claude mcp add spatial-metaregression-paper2agent --scope user -- python3 ~/.rivas-paper2agent/spatial_metaregression_mcp.py"
+      },
+      "capabilities": {
+        "tools": [
+          {
+            "name": "get_atlas_and_cohort_summary",
+            "description": "Return proteome-wide AlphaFold v6 pocket atlas validation and cohort calibration metrics."
+          },
+          {
+            "name": "search_spatial_discoveries",
+            "description": "Search the 311 trait-gene 3D spatial pocket catalog across Bipolar, Epilepsy, IBD, and Standing Height."
+          },
+          {
+            "name": "list_available_3d_structures",
+            "description": "List all 44 spotlight proteins with exported 3D AlphaFold coordinates, pockets, and driving mutations."
+          },
+          {
+            "name": "inspect_3d_protein_structure",
+            "description": "Inspect a spotlight protein's 3D AlphaFold pockets, catalytic sites, DrugBank ligands, and top driving mutations."
+          },
+          {
+            "name": "list_druggable_whitespace_pockets",
+            "description": "List unliganded white-space prime druggable pockets (D_k >= 0.70) prioritized for de novo small-molecule binders."
+          },
+          {
+            "name": "convert_pocket_volume_diameter",
+            "description": "Convert between cubic pocket volume (A^3) and equivalent spherical linear diameter d = (6V/pi)^(1/3) (A)."
+          },
+          {
+            "name": "compute_sbgmr_re_demo",
+            "description": "Run closed-form random-effects sBGMR-RE (DerSimonian-Laird tau^2 + |z_RE| Winsorization) on variant stats."
+          }
+        ],
+        "resources": [
+          {
+            "uri": "paper://spatial/metadata",
+            "name": "Spatial Meta-Regression Paper Metadata",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://spatial/abstract",
+            "name": "Manuscript Abstract",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "paper://spatial/atlas-validation",
+            "name": "AlphaFold v6 Pocket Atlas Validation",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://spatial/tractability-summary",
+            "name": "Drug Repurposing & White-Space Pocket Summary",
+            "mimeType": "application/json"
+          }
+        ],
+        "prompts": [
+          {
+            "name": "reproduce_standing_height_re_calibration",
+            "description": "Verify the sBGMR-RE permutation null calibration and top rescued Standing Height discoveries (PCSK5, ASH1L, NPR2, PTPN11)."
+          },
+          {
+            "name": "investigate_druggable_pocket",
+            "description": "Build a medicinal-chemistry and human-genetics dossier for a specific gene's 3D AlphaFold pocket."
+          },
+          {
+            "name": "audit_gene_3d_signal",
+            "description": "Check whether a candidate gene has a calibrated 3D pocket signal, opposing-polarity domains, or white-space binder opportunity."
+          }
+        ]
+      },
+      "sample_prompts": [
+        "Inspect the 3D AlphaFold pocket and top driving mutations of PCSK5 in Standing Height.",
+        "List the top unliganded white-space prime druggable pockets in Epilepsy and Bipolar Disorder.",
+        "Verify the sBGMR-RE full-exome 3D coordinate-permutation calibration in Standing Height."
+      ],
+      "validation": {
+        "status": "PASSED",
+        "verified_at": "2026-12-05T20:05:27Z",
+        "self_test_checks": {
+          "pdbs_processed": 21686,
+          "total_pockets": 163171,
+          "height_sbgmr_re_perm_fp": 4,
+          "pcsk5_top_mutations": 10,
+          "whitespace_pockets": 80,
+          "pcsk5_diameter_A": 15.776,
+          "sbgmr_re_spike_dampened_log10BF": 9.7822
+        },
+        "verified_rpc_calls": 4
+      }
+    },
+    {
+      "schema": "paper2agent/v1",
+      "site_id": "bayesian-betabinom-metaregression",
+      "server_name": "bbmr-ibd-epi25-paper2agent",
+      "version": "1.0.0",
+      "protocol": "MCP (JSON-RPC 2.0 over stdio)",
+      "protocol_version": "2024-11-05",
+      "paper": {
+        "title": "Covariate-Informed Bayesian Beta-Binomial Meta-Regression Eliminates Giant-Gene Drift and Uncovers Missed Rare-Variant Disease Genes",
+        "authors": [
+          "Manuel A. Rivas"
+        ],
+        "affiliation": "Department of Biomedical Data Science, Stanford University",
+        "preprint_id": null,
+        "manuscript_pdf_url": "https://marivascruz.github.io/bayesian-betabinom-metaregression/docs/bayesian_betabinom_metaregression_manuscript.pdf",
+        "portal_url": "https://marivascruz.github.io/bayesian-betabinom-metaregression/",
+        "repository_url": "https://github.com/marivascruz/bayesian-betabinom-metaregression",
+        "package_url": "https://github.com/marivascruz/betabinom-metaregression"
+      },
+      "entrypoint": {
+        "language": "python3",
+        "script": "paper2agent/src/bbmr_ibd_epi25_mcp.py",
+        "raw_script_url": "https://raw.githubusercontent.com/marivascruz/bayesian-betabinom-metaregression/main/paper2agent/src/bbmr_ibd_epi25_mcp.py",
+        "zero_dependency_stdlib": true,
+        "claude_mcp_add": "claude mcp add bbmr-ibd-epi25-paper2agent --scope user -- python3 /path/to/bayesian-betabinom-metaregression/paper2agent/src/bbmr_ibd_epi25_mcp.py",
+        "one_line_remote_install": "mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/bayesian-betabinom-metaregression/main/paper2agent/src/bbmr_ibd_epi25_mcp.py -o ~/.rivas-paper2agent/bbmr_ibd_epi25_mcp.py && claude mcp add bbmr-ibd-epi25-paper2agent --scope user -- python3 ~/.rivas-paper2agent/bbmr_ibd_epi25_mcp.py"
+      },
+      "capabilities": {
+        "tools": [
+          {
+            "name": "get_cohort_calibration_and_igll5_audit",
+            "description": "Return empirical cohort calibration (0/71 giant genes, TTN collapse, phi_c) and IGLL5 audit."
+          },
+          {
+            "name": "query_4axis_discoveries",
+            "description": "Query the 116 IBD & Epi25 discoveries (AF <= 10^-3) with exact 4-axis atomic Bayes factors and MAP slopes."
+          },
+          {
+            "name": "get_gene_4axis_profile",
+            "description": "Retrieve complete cross-cohort 4-axis meta-regression profiles for a specific gene (e.g., CACNA1A, NOD2, SLC6A1, DNMT3A)."
+          },
+          {
+            "name": "query_stratified_pathways",
+            "description": "Query exact-universe pathway enrichment progressions across log10(BF_joint) >= 2, 3, and 4."
+          },
+          {
+            "name": "compare_ibd_vs_epilepsy_architecture",
+            "description": "Compute the exact 4-axis architectural contrast between clean IBD and Epilepsy germline discoveries plus CHIP separation."
+          },
+          {
+            "name": "compute_exact_singleton_bbmr_loglik",
+            "description": "Evaluate Equation 2 pseudocount-free Beta-Binomial log-likelihood and verify exact Bernoulli reduction at m = 1."
+          }
+        ],
+        "resources": [
+          {
+            "uri": "paper://bbmr/metadata",
+            "name": "BBMR IBD & Epilepsy Manuscript Metadata",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://bbmr/abstract",
+            "name": "Manuscript Abstract",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "paper://bbmr/calibration",
+            "name": "7-Cohort Empirical Calibration",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://bbmr/igll5-audit",
+            "name": "IGLL5 Somatic Hypermutation & Paralog Audit",
+            "mimeType": "application/json"
+          }
+        ],
+        "prompts": [
+          {
+            "name": "audit_portal_missed_gene",
+            "description": "Inspect why a disease gene missed ibdseq or epi25 gene-burden thresholds and which BBMR axis rescued it."
+          },
+          {
+            "name": "compare_ibd_epilepsy_drivers",
+            "description": "Synthesize the IBD intercept-led vs. Epilepsy slope-led genetic architecture contrast."
+          },
+          {
+            "name": "check_chip_vs_germline",
+            "description": "Audit signed MAP directionality distinguishing positive germline IBD risk from negative-slope somatic CHIP."
+          }
+        ]
+      },
+      "sample_prompts": [
+        "Compare the 4-axis driver architecture of clean IBD germline hits vs. Epilepsy hits.",
+        "Show how CACNA1A switches primary driver between DEE and GGE.",
+        "Verify that Equation 2 reduces identically to exact Bernoulli for singletons (m=1) and audit IGLL5."
+      ],
+      "validation": {
+        "status": "PASSED",
+        "verified_at": "2026-12-05T20:05:27Z",
+        "self_test_checks": {
+          "giant_genes_orig_to_bbmr": "71 -> 0",
+          "ibd_clean_risk": 33,
+          "epi25_clean_risk": 49,
+          "cacna1a_cohorts": 2,
+          "singleton_exact_bernoulli": true
+        },
+        "verified_rpc_calls": 4
+      }
+    },
+    {
+      "schema": "paper2agent/v1",
+      "site_id": "height-bayesian-metaregression",
+      "server_name": "height-bgmr-paper2agent",
+      "version": "1.0.0",
+      "protocol": "MCP (JSON-RPC 2.0 over stdio)",
+      "protocol_version": "2024-11-05",
+      "paper": {
+        "title": "Exact Bayesian Gaussian Meta-Regression of 826,066 Exomes Uncovers 43 New Standing Height Genes",
+        "authors": [
+          "Manuel A. Rivas"
+        ],
+        "affiliation": "Department of Biomedical Data Science, Stanford University",
+        "preprint_id": null,
+        "manuscript_pdf_url": "https://marivascruz.github.io/height-bayesian-metaregression/docs/height_bayesian_metaregression_manuscript.pdf",
+        "portal_url": "https://marivascruz.github.io/height-bayesian-metaregression/",
+        "repository_url": "https://github.com/marivascruz/height-bayesian-metaregression",
+        "package_url": "https://github.com/marivascruz/gaussian-metaregression"
+      },
+      "entrypoint": {
+        "language": "python3",
+        "script": "paper2agent/src/height_bgmr_mcp.py",
+        "raw_script_url": "https://raw.githubusercontent.com/marivascruz/height-bayesian-metaregression/main/paper2agent/src/height_bgmr_mcp.py",
+        "zero_dependency_stdlib": true,
+        "claude_mcp_add": "claude mcp add height-bgmr-paper2agent --scope user -- python3 /path/to/height-bayesian-metaregression/paper2agent/src/height_bgmr_mcp.py",
+        "one_line_remote_install": "mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/height-bayesian-metaregression/main/paper2agent/src/height_bgmr_mcp.py -o ~/.rivas-paper2agent/height_bgmr_mcp.py && claude mcp add height-bgmr-paper2agent --scope user -- python3 ~/.rivas-paper2agent/height_bgmr_mcp.py"
+      },
+      "capabilities": {
+        "tools": [
+          {
+            "name": "get_height_study_summary",
+            "description": "Return full Standing Height N=826,066 BGMR calibration, counts, giant-gene/CHIP/IGLL5 audits, and 6 bio modules."
+          },
+          {
+            "name": "query_height_discoveries",
+            "description": "Query all 228 bidirectional standing height genes with 4-axis BFs, SD/cm effect sizes, and Kosmicki cross-reference."
+          },
+          {
+            "name": "get_gene_variant_gradient",
+            "description": "Retrieve the variant-level pathogenicity/MAC effect-size gradient for any of the 81 profiled standing height genes."
+          },
+          {
+            "name": "query_height_pathways",
+            "description": "Query exact-universe and variant-count-matched (FE_vc) standing height pathway enrichments."
+          },
+          {
+            "name": "get_physiological_axes",
+            "description": "Return the six physiological stature axes synthesizing newly rescued standing height genes."
+          },
+          {
+            "name": "compute_conjugate_bgmr_gene",
+            "description": "Compute exact closed-form conjugate Bayesian Gaussian Meta-Regression (BGMR) atomic Bayes factors on variant stats."
+          }
+        ],
+        "resources": [
+          {
+            "uri": "paper://height/metadata",
+            "name": "Standing Height BGMR Paper Metadata",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://height/abstract",
+            "name": "Manuscript Abstract",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "paper://height/summary",
+            "name": "Calibration & Discovery Summary",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://height/bio-modules",
+            "name": "Six Physiological Axes of Human Stature",
+            "mimeType": "application/json"
+          }
+        ],
+        "prompts": [
+          {
+            "name": "benchmark_gene_against_acan",
+            "description": "Benchmark a standing height gene's effect size (SD and cm) and variant gradient against ACAN."
+          },
+          {
+            "name": "explore_new_tall_brakes",
+            "description": "List all newly rescued height-increasing (Tall +) growth brakes missed by Kosmicki GENE_P."
+          },
+          {
+            "name": "run_bgmr_on_gene",
+            "description": "Guide running exact closed-form conjugate BGMR on user-provided quantitative exome summary statistics."
+          }
+        ]
+      },
+      "sample_prompts": [
+        "List the newly discovered height-increasing (Tall +) growth brakes missed by Kosmicki GENE_P.",
+        "Benchmark H1-10, HP1BP3, and GDF11 effect sizes against ACAN in cm.",
+        "Run exact closed-form conjugate BGMR on a custom set of variant betas, SEs, and AlphaMissense scores."
+      ],
+      "validation": {
+        "status": "PASSED",
+        "verified_at": "2026-12-05T20:05:27Z",
+        "self_test_checks": {
+          "n_samples": 826066,
+          "n_genes_tested": 19009,
+          "n_bidirectional_discoveries": 228,
+          "h1_10_gradient_found": true,
+          "live_bgmr_plof_log10BF": 6.4786
+        },
+        "verified_rpc_calls": 4
+      }
+    },
+    {
+      "schema": "paper2agent/v1",
+      "site_id": "bipex-bayesian-metaregression",
+      "server_name": "bipex-bipolar-bbmr-paper2agent",
+      "version": "1.0.0",
+      "protocol": "MCP (JSON-RPC 2.0 over stdio)",
+      "protocol_version": "2024-11-05",
+      "paper": {
+        "title": "Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder",
+        "authors": [
+          "Manuel A. Rivas"
+        ],
+        "affiliation": "Department of Biomedical Data Science, Stanford University",
+        "preprint_id": "BIORXIV/2026/770872",
+        "manuscript_pdf_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf",
+        "portal_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/",
+        "repository_url": "https://github.com/marivascruz/bipex-bayesian-metaregression",
+        "package_url": "https://github.com/marivascruz/betabinom-metaregression"
+      },
+      "entrypoint": {
+        "language": "python3",
+        "script": "paper2agent/src/bipex_bbmr_mcp.py",
+        "raw_script_url": "https://raw.githubusercontent.com/marivascruz/bipex-bayesian-metaregression/main/paper2agent/src/bipex_bbmr_mcp.py",
+        "zero_dependency_stdlib": true,
+        "claude_mcp_add": "claude mcp add bipex-bipolar-bbmr-paper2agent --scope user -- python3 /path/to/bipex-bayesian-metaregression/paper2agent/src/bipex_bbmr_mcp.py",
+        "one_line_remote_install": "mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/bipex-bayesian-metaregression/main/paper2agent/src/bipex_bbmr_mcp.py -o ~/.rivas-paper2agent/bipex_bbmr_mcp.py && claude mcp add bipex-bipolar-bbmr-paper2agent --scope user -- python3 ~/.rivas-paper2agent/bipex_bbmr_mcp.py"
+      },
+      "capabilities": {
+        "tools": [
+          {
+            "name": "get_bipex_calibration",
+            "description": "Return BipEx v2 calibration (64,435 cases, 168,101 controls, 646 strata, phi_c=18.72, 0/291 giants, IGLL5 audit)."
+          },
+          {
+            "name": "query_bipex_discoveries",
+            "description": "Query BipEx v2 primary (AF <= 10^-3) or ultra-rare sensitivity (AF <= 10^-4) bipolar disorder discoveries."
+          },
+          {
+            "name": "compare_bipex_portal_14",
+            "description": "Compare BBMR head-to-head against all 14 established bipex.broadinstitute.org exome-wide significant genes."
+          },
+          {
+            "name": "query_bipex_pathways",
+            "description": "Query FDR-significant bipolar complexes (NCOR1-HDAC3 valproate, Ca2+ clearance triad, thyroid signaling)."
+          },
+          {
+            "name": "get_pharmacological_complexes",
+            "description": "Return structured pharmacological synthesis tying discovered BipEx v2 genes to valproate, lithium, and Ca2+ homeostasis."
+          },
+          {
+            "name": "compute_bipex_strata_offset",
+            "description": "Compute exact exposure-calibrated case-allele probability mu_i across BipEx v2 (AN_case, AN_ctrl) coverage strata."
+          }
+        ],
+        "resources": [
+          {
+            "uri": "paper://bipex/metadata",
+            "name": "BipEx v2 Bipolar BBMR Metadata",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://bipex/abstract",
+            "name": "Manuscript Abstract",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "paper://bipex/calibration",
+            "name": "BipEx v2 Calibration & IGLL5 Audit",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://bipex/portal-14-comparison",
+            "name": "Head-to-Head vs 14 BipEx v2 Browser Genes",
+            "mimeType": "application/json"
+          }
+        ],
+        "prompts": [
+          {
+            "name": "compare_with_bipex_browser",
+            "description": "Compare BBMR recoveries against all 14 bipex.broadinstitute.org browser genes and summarize the 8 new risk genes."
+          },
+          {
+            "name": "explore_valproate_calcium_complexes",
+            "description": "Synthesize the NCOR1-HDAC3 valproate corepressor and ATP2A2/SLC8A2/ATP2B2 calcium-clearance complexes."
+          },
+          {
+            "name": "inspect_bipex_gene",
+            "description": "Audit a bipolar disorder gene across AF<=10^-3 and AF<=10^-4 scans."
+          }
+        ]
+      },
+      "sample_prompts": [
+        "Compare BBMR discoveries against all 14 established bipex.broadinstitute.org genes.",
+        "Explain how NCOR1-HDAC3 and ATP2A2/SLC8A2/ATP2B2 connect bipolar rare-variant risk to valproate and Ca2+ homeostasis.",
+        "Inspect the ultra-rare AF<=10^-4 sensitivity hits TMUB2 and DGKB."
+      ],
+      "validation": {
+        "status": "PASSED",
+        "verified_at": "2026-12-05T20:05:27Z",
+        "self_test_checks": {
+          "primary_discoveries": 21,
+          "portal_14_recovered": "9/14",
+          "ncor1_bf_joint": 3.54,
+          "atp2a2_bf_joint": 3.92
+        },
+        "verified_rpc_calls": 4
+      }
+    },
+    {
+      "schema": "paper2agent/v1",
+      "site_id": "polygenic-risk-atlas",
+      "server_name": "polygenic-risk-atlas-paper2agent",
+      "version": "1.0.0",
+      "protocol": "MCP (JSON-RPC 2.0 over stdio)",
+      "protocol_version": "2024-11-05",
+      "paper": {
+        "title": "Whole-Genome GRCh38 Sparse Polygenic Risk Evaluation Across 813 Traits with 1000 Genomes PC1-10 Ancestry Calibration",
+        "authors": [
+          "Manuel A. Rivas"
+        ],
+        "affiliation": "Department of Biomedical Data Science, Stanford University",
+        "preprint_id": null,
+        "manuscript_pdf_url": "https://marivascruz.github.io/polygenic-risk-atlas/docs/Manuel_Rivas_813_PRS_Methodology.pdf",
+        "portal_url": "https://marivascruz.github.io/polygenic-risk-atlas/",
+        "repository_url": "https://github.com/marivascruz/polygenic-risk-atlas",
+        "package_url": null
+      },
+      "entrypoint": {
+        "language": "python3",
+        "script": "paper2agent/src/prs_atlas_mcp.py",
+        "raw_script_url": "https://raw.githubusercontent.com/marivascruz/polygenic-risk-atlas/main/paper2agent/src/prs_atlas_mcp.py",
+        "zero_dependency_stdlib": true,
+        "claude_mcp_add": "claude mcp add polygenic-risk-atlas-paper2agent --scope user -- python3 /path/to/polygenic-risk-atlas/paper2agent/src/prs_atlas_mcp.py",
+        "one_line_remote_install": "mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/polygenic-risk-atlas/main/paper2agent/src/prs_atlas_mcp.py -o ~/.rivas-paper2agent/prs_atlas_mcp.py && claude mcp add polygenic-risk-atlas-paper2agent --scope user -- python3 ~/.rivas-paper2agent/prs_atlas_mcp.py"
+      },
+      "capabilities": {
+        "tools": [
+          {
+            "name": "get_prs_atlas_audit",
+            "description": "Return GRCh38 liftover audit (99.52% match, 99.97% WGS call rate), PC1-10 calibration, tier counts, and landmark loci."
+          },
+          {
+            "name": "search_prs_traits",
+            "description": "Search all 813 sparse snpnet PRS traits by name, PGS_ID, domain, tier, or ancestry-adjusted Z_norm2 risk."
+          },
+          {
+            "name": "get_trait_variant_drivers",
+            "description": "Retrieve the top GRCh38 variant-level SNP drivers explaining a specific trait's polygenic risk score."
+          },
+          {
+            "name": "get_ancestry_pca_summary",
+            "description": "Return 1000 Genomes PC1-20 projection summary (104,325 SNPs, 2,583 founders, admixture & closest subpopulations)."
+          },
+          {
+            "name": "find_extreme_ancestry_shifts",
+            "description": "Identify traits with the largest AMR-vs-EUR ancestry shift (ancestry_shift_z), demonstrating PC1-10 Z_norm2 calibration."
+          },
+          {
+            "name": "compute_znorm2_percentile",
+            "description": "Compute continuous ancestry-adjusted Z_norm2 score, exact normal tail percentile, and risk category."
+          }
+        ],
+        "resources": [
+          {
+            "uri": "paper://prs/metadata",
+            "name": "813-Trait PRS Atlas Metadata",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://prs/abstract",
+            "name": "Methodology Summary",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "paper://prs/liftover-audit",
+            "name": "GRCh38 Liftover & WGS Quality Audit",
+            "mimeType": "application/json"
+          },
+          {
+            "uri": "paper://prs/pca-summary",
+            "name": "1000 Genomes Ancestry PCA Summary",
+            "mimeType": "application/json"
+          }
+        ],
+        "prompts": [
+          {
+            "name": "audit_clinical_prs_profile",
+            "description": "Summarize the highest-utility Tier 1 traits, strongest protective/elevated signals, and landmark loci."
+          },
+          {
+            "name": "inspect_ancestry_shift",
+            "description": "Explain why continuous 1000G PC1-10 Z_norm2 normalization matters for admixed genomes."
+          },
+          {
+            "name": "explain_trait_variant_drivers",
+            "description": "Decompose a specific PRS trait into its top GRCh38 variant-level SNP contributors."
+          }
+        ]
+      },
+      "sample_prompts": [
+        "Audit the GRCh38 hg19->hg38 liftover match rate, WGS call rate, and Tier 1 PRS traits.",
+        "Show the top GRCh38 variant-level SNP drivers explaining Apolipoprotein B (PGS000672) and Lipoprotein(a).",
+        "Which traits exhibit the largest AMR-vs-EUR ancestry shift corrected by continuous PC1-10 Z_norm2 normalization?"
+      ],
+      "validation": {
+        "status": "PASSED",
+        "verified_at": "2026-12-05T20:05:27Z",
+        "self_test_checks": {
+          "total_prs_traits": 813,
+          "apob_pct_adj": 3.2,
+          "pca_ref_founders": 2583,
+          "znorm2_percentile_check": 3.2
+        },
+        "verified_rpc_calls": 4
+      }
+    }
+  ]
+}

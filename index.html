@@ -6,8 +6,10 @@
     <title>Manuel A. Rivas • Rivas Lab @ Stanford &amp; Gemini AI Agent Research Sites</title>
     <meta
       name="description"
-      content="GitHub index for Manuel A. Rivas (marivascruz) and Rivas Lab in the Stanford Department of Biomedical Data Science — featuring Rivas Lab research, links to rivaslab.stanford.edu, and Gemini AI agent interactive research sites for Bayesian rare-variant meta-regression and 813-trait sparse polygenic risk score analysis."
+      content="GitHub index for Manuel A. Rivas (marivascruz) and Rivas Lab in the Stanford Department of Biomedical Data Science — featuring Rivas Lab research, links to rivaslab.stanford.edu, and Gemini AI agent interactive research sites equipped with verified Paper2Agent Model Context Protocol (MCP) servers."
     />
+    <link rel="alternate" type="application/json" title="Rivas Lab Paper2Agent MCP Registry" href="./paper2agent/registry.json" />
+    <link rel="alternate" type="text/plain" title="LLM &amp; Agent Discovery Index (llms.txt)" href="./llms.txt" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -835,6 +837,220 @@
       .footer-links a:hover {
         color: var(--cyan);
       }
+
+      /* Paper2Agent MCP Hub & Modal */
+      .btn-p2a {
+        background: rgba(168, 85, 247, 0.14);
+        border: 1px solid rgba(192, 132, 252, 0.45);
+        color: #e9d5ff;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn-p2a:hover {
+        background: rgba(168, 85, 247, 0.28);
+        border-color: rgba(216, 180, 254, 0.8);
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+      .kpi-pill.p2a-pill {
+        border-color: rgba(192, 132, 252, 0.45);
+        background: rgba(168, 85, 247, 0.12);
+        color: #e9d5ff;
+      }
+      .p2a-hub-card {
+        background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(11, 17, 32, 0.98));
+        border: 1px solid rgba(192, 132, 252, 0.3);
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .p2a-stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 18px 0 22px;
+      }
+      @media (max-width: 720px) {
+        .p2a-stats-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .p2a-stat {
+        background: rgba(6, 9, 19, 0.72);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      .p2a-stat-val {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 20px;
+        font-weight: 800;
+        color: #e9d5ff;
+      }
+      .p2a-stat-lbl {
+        font-size: 11px;
+        color: var(--text-400);
+        margin-top: 2px;
+      }
+      .p2a-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .p2a-tab {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.8);
+        color: var(--text-300);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: 'JetBrains Mono', monospace;
+        transition: all 0.15s ease;
+      }
+      .p2a-tab:hover {
+        border-color: rgba(192, 132, 252, 0.55);
+        color: #fff;
+      }
+      .p2a-tab.active {
+        background: rgba(168, 85, 247, 0.24);
+        border-color: rgba(216, 180, 254, 0.8);
+        color: #fff;
+      }
+      .p2a-code-wrap {
+        position: relative;
+        background: #040711;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 14px 84px 14px 16px;
+        overflow-x: auto;
+      }
+      .p2a-code-wrap pre {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        line-height: 1.55;
+        color: #cbd5e1;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .p2a-copy-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        background: rgba(56, 189, 248, 0.14);
+        color: #7dd3fc;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .p2a-copy-btn:hover {
+        background: rgba(56, 189, 248, 0.28);
+        color: #fff;
+      }
+      .p2a-agent-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 22px;
+      }
+      @media (max-width: 960px) {
+        .p2a-agent-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .p2a-agent-pill {
+        text-align: left;
+        background: rgba(6, 9, 19, 0.78);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        color: var(--text-100);
+        font-family: inherit;
+      }
+      .p2a-agent-pill:hover,
+      .p2a-agent-pill.active {
+        border-color: rgba(192, 132, 252, 0.7);
+        background: rgba(168, 85, 247, 0.13);
+      }
+      .p2a-agent-pill .p-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.3;
+      }
+      .p2a-agent-pill .p-meta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10.5px;
+        color: #c084fc;
+        margin-top: 4px;
+      }
+      .p2a-detail-panel {
+        margin-top: 14px;
+        background: rgba(6, 9, 19, 0.85);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .p2a-tool-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+      @media (max-width: 720px) {
+        .p2a-tool-list {
+          grid-template-columns: 1fr;
+        }
+      }
+      .p2a-tool-item {
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 8px 10px;
+        font-size: 11.5px;
+      }
+      .p2a-tool-item code {
+        color: #38bdf8;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 11px;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .p2a-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.82);
+        backdrop-filter: blur(6px);
+        z-index: 90;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .p2a-modal-backdrop.open {
+        display: flex;
+      }
+      .p2a-modal {
+        width: 100%;
+        max-width: 780px;
+        max-height: 88vh;
+        overflow-y: auto;
+        background: #0b1120;
+        border: 1px solid rgba(192, 132, 252, 0.45);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      }
     </style>
   </head>
   <body>
@@ -850,6 +1066,7 @@
         </a>
         <nav>
           <a href="#ai-sites">Gemini AI Agent Sites</a>
+          <a href="#paper2agent" style="color: #d8b4fe">Paper2Agent MCP</a>
           <a href="#about" class="nav-hide-sm">Rivas Lab</a>
           <a href="#research" class="nav-hide-sm">Research</a>
           <a href="#repositories" class="nav-hide-sm">Open Source</a>
@@ -887,6 +1104,7 @@
 
           <div class="cta-row">
             <a href="#ai-sites" class="btn btn-primary">Explore Gemini AI Agent Sites ↓</a>
+            <a href="#paper2agent" class="btn btn-p2a">Paper2Agent MCP Hub ✦</a>
             <a
               href="https://rivaslab.stanford.edu"
               target="_blank"
@@ -1067,15 +1285,17 @@
                 Disorder; 7 Mendelian genes + novel white-space K48 DUB <code>MINDY2</code> in
                 Epilepsy; <code>SEL1L</code>, <code>WDR81</code> &amp; <code>CYP3A5</code> in IBD;
                 and sildenafil-targeted <code>PDE5A</code> (+9.39 cond) + 45 opposing-polarity
-                pockets (<code>FGFR3</code> +56.1) in Standing Height—mapping <strong>92
+                pockets (<code>PCSK5</code>, <code>PTPN11</code>, <code>NPR2</code>, <code>FGFR3</code>)
+                in Standing Height via calibrated <code>sBGMR-RE</code>—mapping <strong>87
                 white-space prime druggable pockets</strong>.
               </p>
               <div class="kpi-pills">
                 <span class="kpi-pill">44 Live 3D Structures</span>
                 <span class="kpi-pill">0.0000 3D Perm FPR</span>
-                <span class="kpi-pill">92 White-Space Binders</span>
+                <span class="kpi-pill">87 White-Space Binders</span>
                 <span class="kpi-pill">6:36 3B1B HD Video</span>
-                <span class="kpi-pill">12-Page Manuscript PDF</span>
+                <span class="kpi-pill">13-Page Manuscript PDF</span>
+                <span class="kpi-pill p2a-pill">Paper2Agent MCP ✓</span>
               </div>
               <div class="agent-actions">
                 <a
@@ -1095,6 +1315,9 @@
                 >
                   Manuscript PDF (13 pp.) ↗
                 </a>
+                <button type="button" class="btn btn-p2a btn-sm" data-p2a-open="spatial-metaregression">
+                  Paper2Agent MCP ✦
+                </button>
                 <a
                   href="https://github.com/marivascruz/spatial-metaregression"
                   target="_blank"
@@ -1168,6 +1391,7 @@
                 <span class="kpi-pill">4-Axis Driver Explorer</span>
                 <span class="kpi-pill">8:30 3B1B HD Video</span>
                 <span class="kpi-pill">11-Page Manuscript PDF</span>
+                <span class="kpi-pill p2a-pill">Paper2Agent MCP ✓</span>
               </div>
               <div class="agent-actions">
                 <a
@@ -1186,6 +1410,9 @@
                 >
                   Manuscript PDF ↗
                 </a>
+                <button type="button" class="btn btn-p2a btn-sm" data-p2a-open="bayesian-betabinom-metaregression">
+                  Paper2Agent MCP ✦
+                </button>
                 <a
                   href="https://github.com/marivascruz/bayesian-betabinom-metaregression"
                   target="_blank"
@@ -1261,6 +1488,7 @@
                 <span class="kpi-pill">0 Giant / 0 CHIP FP</span>
                 <span class="kpi-pill">6:00 3B1B HD Video</span>
                 <span class="kpi-pill">11-Page Manuscript</span>
+                <span class="kpi-pill p2a-pill">Paper2Agent MCP ✓</span>
               </div>
               <div class="agent-actions">
                 <a
@@ -1280,6 +1508,9 @@
                 >
                   Manuscript PDF (11 pp.) ↗
                 </a>
+                <button type="button" class="btn btn-p2a btn-sm" data-p2a-open="height-bayesian-metaregression">
+                  Paper2Agent MCP ✦
+                </button>
                 <a
                   href="https://github.com/marivascruz/height-bayesian-metaregression"
                   target="_blank"
@@ -1355,6 +1586,7 @@
                 <span class="kpi-pill">8 New + DGKB &amp; TMUB2</span>
                 <span class="kpi-pill">10:54 3B1B HD Video</span>
                 <span class="kpi-pill">12-Page Manuscript · bioRxiv</span>
+                <span class="kpi-pill p2a-pill">Paper2Agent MCP ✓</span>
               </div>
               <div class="agent-actions">
                 <a
@@ -1374,6 +1606,9 @@
                 >
                   Manuscript PDF (12 pp.) ↗
                 </a>
+                <button type="button" class="btn btn-p2a btn-sm" data-p2a-open="bipex-bayesian-metaregression">
+                  Paper2Agent MCP ✦
+                </button>
                 <a
                   href="https://github.com/marivascruz/bipex-bayesian-metaregression"
                   target="_blank"
@@ -1450,6 +1685,7 @@
                 <span class="kpi-pill">PC1–10 Z_norm2</span>
                 <span class="kpi-pill">9:46 3B1B HD Video</span>
                 <span class="kpi-pill">10-Page LaTeX PDF</span>
+                <span class="kpi-pill p2a-pill">Paper2Agent MCP ✓</span>
               </div>
               <div class="agent-actions">
                 <a
@@ -1469,6 +1705,9 @@
                 >
                   LaTeX Report PDF ↗
                 </a>
+                <button type="button" class="btn btn-p2a btn-sm" data-p2a-open="polygenic-risk-atlas">
+                  Paper2Agent MCP ✦
+                </button>
                 <a
                   href="https://github.com/marivascruz/polygenic-risk-atlas"
                   target="_blank"
@@ -1480,6 +1719,87 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paper2Agent MCP Hub Section -->
+    <section id="paper2agent">
+      <div class="container">
+        <div class="section-eyebrow" style="color: #d8b4fe">
+          Model Context Protocol (MCP) · Stanford Paper2Agent Support
+        </div>
+        <h2 class="section-title">Paper2Agent MCP Hub for All 5 Agentic AI Websites</h2>
+        <p class="section-desc">
+          Following the <a href="https://github.com/jmiao24/Paper2Agent" target="_blank" rel="noreferrer" style="color:#d8b4fe;text-decoration:underline">Paper2Agent</a>
+          architecture (Miao &amp; Zou, Stanford), every interactive research website above is packaged as an
+          independently verified, zero-dependency <strong>Model Context Protocol (MCP)</strong> server exposing
+          reproducible scientific <strong>Tools</strong>, <strong>Resources</strong>, and <strong>Prompts</strong>—plus a
+          single unified <code>rivas-lab-paper2agent</code> hub for cross-paper gene synthesis across Claude Code,
+          Claude Desktop, Cursor, Gemini CLI, Windsurf, and Antigravity.
+        </p>
+
+        <div class="p2a-hub-card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div class="font-mono" style="font-size:11px;color:#4ade80;font-weight:700;letter-spacing:0.06em;">
+                ● 6 / 6 MCP JSON-RPC 2.0 SERVERS VERIFIED · ZERO EXTERNAL DEPENDENCIES REQUIRED
+              </div>
+              <h3 style="margin:4px 0 0;font-size:19px;color:#f8fafc;">
+                Unified All-5-Papers Hub: <code>rivas-lab-paper2agent</code>
+              </h3>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="./paper2agent/registry.json" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">
+                registry.json ↗
+              </a>
+              <a href="./.well-known/paper2agent.json" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">
+                .well-known/paper2agent.json ↗
+              </a>
+              <a href="./llms.txt" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">
+                llms.txt ↗
+              </a>
+              <a href="./paper2agent/rivas_lab_mcp.py" target="_blank" rel="noreferrer" class="btn btn-p2a btn-sm">
+                rivas_lab_mcp.py ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="p2a-stats-row">
+            <div class="p2a-stat">
+              <div class="p2a-stat-val">5 + 1</div>
+              <div class="p2a-stat-lbl">5 Paper MCPs + 1 Unified Hub</div>
+            </div>
+            <div class="p2a-stat">
+              <div class="p2a-stat-val">37</div>
+              <div class="p2a-stat-lbl">Verified Executable MCP Tools</div>
+            </div>
+            <div class="p2a-stat">
+              <div class="p2a-stat-val">22 / 18</div>
+              <div class="p2a-stat-lbl">MCP Resources &amp; Prompt Templates</div>
+            </div>
+            <div class="p2a-stat">
+              <div class="p2a-stat-val">0 Deps</div>
+              <div class="p2a-stat-lbl">Python 3.9+ Stdlib · Auto HTTPS Cache</div>
+            </div>
+          </div>
+
+          <div class="p2a-tabs" id="p2a-hub-tabs">
+            <button type="button" class="p2a-tab active" data-hub-tab="claude">Claude Code (One-Line)</button>
+            <button type="button" class="p2a-tab" data-hub-tab="json">Claude Desktop / Cursor / Antigravity JSON</button>
+            <button type="button" class="p2a-tab" data-hub-tab="gemini">Gemini CLI</button>
+            <button type="button" class="p2a-tab" data-hub-tab="selftest">Verify Locally (--self-test)</button>
+          </div>
+          <div class="p2a-code-wrap">
+            <button type="button" class="p2a-copy-btn" data-copy-target="p2a-hub-code">Copy</button>
+            <pre id="p2a-hub-code"></pre>
+          </div>
+
+          <div style="margin-top:22px;font-size:12px;font-weight:700;color:#cbd5e1;letter-spacing:0.04em;text-transform:uppercase;">
+            Inspect Individual Paper2Agent Servers (Click Any Website)
+          </div>
+          <div class="p2a-agent-grid" id="p2a-agent-selector"></div>
+          <div class="p2a-detail-panel" id="p2a-detail-panel"></div>
         </div>
       </div>
     </section>
@@ -2000,6 +2320,9 @@
         </div>
         <div class="footer-links">
           <a href="https://rivaslab.stanford.edu" target="_blank" rel="noreferrer">rivaslab.stanford.edu</a>
+          <a href="#paper2agent">Paper2Agent MCP</a>
+          <a href="./paper2agent/registry.json" target="_blank" rel="noreferrer">registry.json</a>
+          <a href="./llms.txt" target="_blank" rel="noreferrer">llms.txt</a>
           <a href="https://marivascruz.github.io/bayesian-betabinom-metaregression/" target="_blank" rel="noreferrer">Meta-Regression Site</a>
           <a href="https://marivascruz.github.io/polygenic-risk-atlas/" target="_blank" rel="noreferrer">PRS Atlas Site</a>
           <a href="https://github.com/rivas-lab" target="_blank" rel="noreferrer">github.com/rivas-lab</a>
@@ -2007,6 +2330,23 @@
         </div>
       </div>
     </footer>
+
+    <!-- Paper2Agent Interactive Connect Modal -->
+    <div class="p2a-modal-backdrop" id="p2a-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="p2a-modal-title">
+      <div class="p2a-modal">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid var(--border);padding-bottom:14px;">
+          <div>
+            <div class="font-mono" style="font-size:11px;color:#c084fc;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">
+              Paper2Agent MCP Server · Verified JSON-RPC 2.0
+            </div>
+            <h3 id="p2a-modal-title" style="margin:4px 0 0;font-size:19px;color:#f8fafc;"></h3>
+            <div id="p2a-modal-subtitle" style="font-size:12.5px;color:var(--text-400);margin-top:4px;"></div>
+          </div>
+          <button type="button" id="p2a-modal-close" class="btn btn-outline btn-sm" style="cursor:pointer;">✕ Close</button>
+        </div>
+        <div id="p2a-modal-body" style="margin-top:16px;"></div>
+      </div>
+    </div>
 
     <script>
       (function () {
@@ -2027,6 +2367,423 @@
             });
           });
         });
+      })();
+
+      (function () {
+        const HUB_RAW = 'https://raw.githubusercontent.com/marivascruz/marivascruz.github.io/master/paper2agent/rivas_lab_mcp.py';
+        const HUB_SNIPPETS = {
+          claude:
+            'mkdir -p ~/.rivas-paper2agent && \\\n' +
+            'curl -fsSL ' + HUB_RAW + ' -o ~/.rivas-paper2agent/rivas_lab_mcp.py && \\\n' +
+            'claude mcp add rivas-lab-paper2agent --scope user -- python3 ~/.rivas-paper2agent/rivas_lab_mcp.py',
+          json: JSON.stringify(
+            {
+              mcpServers: {
+                'rivas-lab-paper2agent': {
+                  command: 'python3',
+                  args: ['~/.rivas-paper2agent/rivas_lab_mcp.py'],
+                },
+              },
+            },
+            null,
+            2
+          ),
+          gemini:
+            'mkdir -p ~/.rivas-paper2agent && \\\n' +
+            'curl -fsSL ' + HUB_RAW + ' -o ~/.rivas-paper2agent/rivas_lab_mcp.py && \\\n' +
+            'gemini mcp add rivas-lab-paper2agent python3 ~/.rivas-paper2agent/rivas_lab_mcp.py',
+          selftest:
+            'curl -fsSL ' + HUB_RAW + ' -o /tmp/rivas_lab_mcp.py && \\\n' +
+            'python3 /tmp/rivas_lab_mcp.py --self-test && \\\n' +
+            'python3 /tmp/rivas_lab_mcp.py --describe',
+        };
+
+        const FALLBACK_AGENTS = [
+          {
+            site_id: 'spatial-metaregression',
+            server_name: 'spatial-metaregression-paper2agent',
+            paper: {
+              title: 'Three-Dimensional Spatial Bayesian Meta-Regression on AlphaFold Structures Uncovers Missed Disease Signals',
+              portal_url: 'https://marivascruz.github.io/spatial-metaregression/',
+              repo_url: 'https://github.com/marivascruz/spatial-metaregression',
+              manuscript_pdf_url: 'https://marivascruz.github.io/spatial-metaregression/docs/spatial_metaregression_manuscript.pdf',
+            },
+            entrypoint: {
+              script: 'paper2agent/src/spatial_metaregression_mcp.py',
+              raw_script_url: 'https://raw.githubusercontent.com/marivascruz/spatial-metaregression/main/paper2agent/src/spatial_metaregression_mcp.py',
+            },
+            capabilities: {
+              tools: [
+                { name: 'get_atlas_and_cohort_summary', description: 'AlphaFold v6 pocket atlas (21,686 PDBs, 163,171 pockets) & sBBMR/sBGMR-RE permutation calibration.' },
+                { name: 'search_spatial_discoveries', description: 'Query 311 trait-gene 3D pockets across Bipolar, Epilepsy, IBD & Standing Height.' },
+                { name: 'inspect_3d_protein_structure', description: 'Inspect 44 3D AlphaFold spotlight structures, cavities, DrugBank ligands & top driving mutations.' },
+                { name: 'list_druggable_whitespace_pockets', description: 'List 87 unliganded white-space prime druggable pockets (D_k >= 0.70).' },
+                { name: 'convert_pocket_volume_diameter', description: 'Convert cubic cavity volume (A^3) <-> equivalent spherical linear diameter (A).' },
+                { name: 'compute_sbgmr_re_demo', description: 'Run live closed-form random-effects sBGMR-RE (DerSimonian-Laird tau^2 + |z_RE|<=3.5).' },
+                { name: 'list_available_3d_structures', description: 'List all 44 exported 3D AlphaFold protein structures.' },
+              ],
+              resources: [
+                { uri: 'paper://spatial/metadata', name: 'Paper Metadata' },
+                { uri: 'paper://spatial/abstract', name: 'Abstract' },
+                { uri: 'paper://spatial/atlas-validation', name: 'UniProt Validation' },
+                { uri: 'paper://spatial/tractability-summary', name: 'Tractability Summary' },
+              ],
+              prompts: [
+                { name: 'reproduce_standing_height_re_calibration', description: 'Verify sBGMR-RE Standing Height permutation calibration & PCSK5/NPR2.' },
+                { name: 'investigate_druggable_pocket', description: 'Build a medicinal-chemistry & human-genetics pocket dossier for any gene.' },
+                { name: 'audit_gene_3d_signal', description: 'Check 3D conditional gain, LOVO robustness & opposing-polarity status.' },
+              ],
+            },
+            sample_prompts: [
+              'Inspect the 3D AlphaFold pocket and top driving mutations of PCSK5 in Standing Height.',
+              'List unliganded white-space prime druggable pockets in Epilepsy and Bipolar Disorder.',
+            ],
+          },
+          {
+            site_id: 'bayesian-betabinom-metaregression',
+            server_name: 'bbmr-ibd-epi25-paper2agent',
+            paper: {
+              title: 'Covariate-Informed Bayesian Beta-Binomial Meta-Regression Eliminates Giant-Gene Drift and Uncovers Missed Rare-Variant Disease Genes',
+              portal_url: 'https://marivascruz.github.io/bayesian-betabinom-metaregression/',
+              repo_url: 'https://github.com/marivascruz/bayesian-betabinom-metaregression',
+              manuscript_pdf_url: 'https://marivascruz.github.io/bayesian-betabinom-metaregression/docs/bayesian_betabinom_metaregression_manuscript.pdf',
+            },
+            entrypoint: {
+              script: 'paper2agent/src/bbmr_ibd_epi25_mcp.py',
+              raw_script_url: 'https://raw.githubusercontent.com/marivascruz/bayesian-betabinom-metaregression/main/paper2agent/src/bbmr_ibd_epi25_mcp.py',
+            },
+            capabilities: {
+              tools: [
+                { name: 'get_cohort_calibration_and_igll5_audit', description: '7-cohort IBD/Epi25 calibration (0/71 giant genes) & IGLL5 audit.' },
+                { name: 'query_4axis_discoveries', description: 'Query 116 discoveries with exact 4-axis atomic BFs & signed MAP slopes.' },
+                { name: 'get_gene_4axis_profile', description: 'Cross-cohort 4-axis breakdown (e.g., CACNA1A DEE->GGE driver switch).' },
+                { name: 'query_stratified_pathways', description: 'Exact-universe pathway enrichment across log10 BF >= 2, 3, 4.' },
+                { name: 'compare_ibd_vs_epilepsy_architecture', description: 'IBD 66.7% intercept vs Epilepsy 69.4% slope contrast & CHIP separation.' },
+                { name: 'compute_exact_singleton_bbmr_loglik', description: 'Verify Eq. 2 exact Bernoulli singleton invariance (m=1, zero Firth drift).' },
+              ],
+              resources: [
+                { uri: 'paper://bbmr/metadata', name: 'Paper Metadata' },
+                { uri: 'paper://bbmr/abstract', name: 'Abstract' },
+                { uri: 'paper://bbmr/calibration', name: '7-Cohort Calibration' },
+                { uri: 'paper://bbmr/igll5-audit', name: 'IGLL5 Audit' },
+              ],
+              prompts: [
+                { name: 'audit_portal_missed_gene', description: 'Audit why a gene missed ibdseq/epi25 and which BBMR axis rescued it.' },
+                { name: 'compare_ibd_epilepsy_drivers', description: 'Contrast IBD vs Epilepsy 4-axis genetic architecture.' },
+                { name: 'check_chip_vs_germline', description: 'Audit signed MAP separation of somatic CHIP vs germline IBD.' },
+              ],
+            },
+            sample_prompts: [
+              'Show how CACNA1A switches primary driver between DEE and GGE.',
+              'Compare the 4-axis driver breakdown of IBD vs. Epilepsy clean positive germline hits.',
+            ],
+          },
+          {
+            site_id: 'height-bayesian-metaregression',
+            server_name: 'height-bgmr-paper2agent',
+            paper: {
+              title: 'Exact Bayesian Gaussian Meta-Regression of 826,066 Exomes Uncovers 43 New Standing Height Genes',
+              portal_url: 'https://marivascruz.github.io/height-bayesian-metaregression/',
+              repo_url: 'https://github.com/marivascruz/height-bayesian-metaregression',
+              manuscript_pdf_url: 'https://marivascruz.github.io/height-bayesian-metaregression/docs/height_bayesian_metaregression_manuscript.pdf',
+            },
+            entrypoint: {
+              script: 'paper2agent/src/height_bgmr_mcp.py',
+              raw_script_url: 'https://raw.githubusercontent.com/marivascruz/height-bayesian-metaregression/main/paper2agent/src/height_bgmr_mcp.py',
+            },
+            capabilities: {
+              tools: [
+                { name: 'get_height_study_summary', description: 'N=826,066 WES BGMR calibration, counts, giant/CHIP audits & 6 bio modules.' },
+                { name: 'query_height_discoveries', description: 'Search 228 bidirectional height genes & 43 new genes beyond Kosmicki GENE_P.' },
+                { name: 'get_gene_variant_gradient', description: 'Variant-level pathogenicity/MAC effect gradients & ACAN cm benchmark (81 genes).' },
+                { name: 'query_height_pathways', description: 'Exact-universe & variant-count-matched (FE_vc) skeletal/endocrine enrichments.' },
+                { name: 'get_physiological_axes', description: 'Six coherent physiological stature axes.' },
+                { name: 'compute_conjugate_bgmr_gene', description: 'Run live exact closed-form conjugate BGMR on custom quantitative summary stats.' },
+              ],
+              resources: [
+                { uri: 'paper://height/metadata', name: 'Paper Metadata' },
+                { uri: 'paper://height/abstract', name: 'Abstract' },
+                { uri: 'paper://height/summary', name: 'Calibration Summary' },
+                { uri: 'paper://height/bio-modules', name: '6 Stature Axes' },
+              ],
+              prompts: [
+                { name: 'benchmark_gene_against_acan', description: 'Benchmark a standing height gene against ACAN in SD and cm.' },
+                { name: 'explore_new_tall_brakes', description: 'List newly discovered Tall (+) growth brakes missed by Kosmicki.' },
+                { name: 'run_bgmr_on_gene', description: 'Run live conjugate BGMR on quantitative variant stats.' },
+              ],
+            },
+            sample_prompts: [
+              'List the newly rescued Tall (+) growth brakes missed by Kosmicki GENE_P.',
+              'Benchmark H1-10, HP1BP3, and GDF11 effect sizes against ACAN in cm.',
+            ],
+          },
+          {
+            site_id: 'bipex-bayesian-metaregression',
+            server_name: 'bipex-bipolar-bbmr-paper2agent',
+            paper: {
+              title: 'Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder',
+              portal_url: 'https://marivascruz.github.io/bipex-bayesian-metaregression/',
+              repo_url: 'https://github.com/marivascruz/bipex-bayesian-metaregression',
+              manuscript_pdf_url: 'https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf',
+            },
+            entrypoint: {
+              script: 'paper2agent/src/bipex_bbmr_mcp.py',
+              raw_script_url: 'https://raw.githubusercontent.com/marivascruz/bipex-bayesian-metaregression/main/paper2agent/src/bipex_bbmr_mcp.py',
+            },
+            capabilities: {
+              tools: [
+                { name: 'get_bipex_calibration', description: 'BipEx v2 calibration (64.4k cases, 168.1k ctrls, 646 strata, 0/291 giants).' },
+                { name: 'query_bipex_discoveries', description: 'Query 21 primary (8 new) and 20 ultra-rare AF<=10^-4 bipolar discoveries.' },
+                { name: 'compare_bipex_portal_14', description: 'Head-to-head comparison against all 14 bipex.broadinstitute.org genes.' },
+                { name: 'query_bipex_pathways', description: 'FDR-significant bipolar complexes (NCOR1-HDAC3, Ca2+ triad, thyroid).' },
+                { name: 'get_pharmacological_complexes', description: 'Valproate, lithium & neuronal Ca2+ clearance synthesis.' },
+                { name: 'compute_bipex_strata_offset', description: 'Compute exposure-calibrated case-allele probabilities across coverage strata.' },
+              ],
+              resources: [
+                { uri: 'paper://bipex/metadata', name: 'Paper Metadata' },
+                { uri: 'paper://bipex/abstract', name: 'Abstract' },
+                { uri: 'paper://bipex/calibration', name: 'BipEx Calibration' },
+                { uri: 'paper://bipex/portal-14-comparison', name: 'Portal 14 Comparison' },
+              ],
+              prompts: [
+                { name: 'compare_with_bipex_browser', description: 'Compare BBMR vs all 14 established BipEx v2 browser genes.' },
+                { name: 'explore_valproate_calcium_complexes', description: 'Synthesize NCOR1-HDAC3 valproate & Ca2+ clearance complexes.' },
+                { name: 'inspect_bipex_gene', description: 'Audit any bipolar gene across AF<=10^-3 and AF<=10^-4.' },
+              ],
+            },
+            sample_prompts: [
+              'Compare BBMR discoveries against all 14 established bipex.broadinstitute.org genes.',
+              'Explain how NCOR1-HDAC3 and ATP2A2/SLC8A2/ATP2B2 link bipolar risk to valproate and Ca2+ homeostasis.',
+            ],
+          },
+          {
+            site_id: 'polygenic-risk-atlas',
+            server_name: 'polygenic-risk-atlas-paper2agent',
+            paper: {
+              title: 'Whole-Genome GRCh38 Sparse Polygenic Risk Evaluation Across 813 Traits with 1000 Genomes PC1-10 Ancestry Calibration',
+              portal_url: 'https://marivascruz.github.io/polygenic-risk-atlas/',
+              repo_url: 'https://github.com/marivascruz/polygenic-risk-atlas',
+              manuscript_pdf_url: 'https://marivascruz.github.io/polygenic-risk-atlas/docs/Manuel_Rivas_813_PRS_Methodology.pdf',
+            },
+            entrypoint: {
+              script: 'paper2agent/src/prs_atlas_mcp.py',
+              raw_script_url: 'https://raw.githubusercontent.com/marivascruz/polygenic-risk-atlas/main/paper2agent/src/prs_atlas_mcp.py',
+            },
+            capabilities: {
+              tools: [
+                { name: 'get_prs_atlas_audit', description: 'GRCh38 liftover audit (99.52% match, 99.97% WGS call), tiers & landmark loci.' },
+                { name: 'search_prs_traits', description: 'Search all 813 snpnet PRS traits by name, PGS_ID, domain, tier, or Z_norm2.' },
+                { name: 'get_trait_variant_drivers', description: 'Top GRCh38 variant-level SNP drivers for any of the 813 traits.' },
+                { name: 'get_ancestry_pca_summary', description: '1000 Genomes PC1-20 projection & continental admixture estimates.' },
+                { name: 'find_extreme_ancestry_shifts', description: 'Traits with largest AMR-vs-EUR ancestry shift corrected by Z_norm2.' },
+                { name: 'compute_znorm2_percentile', description: 'Live continuous ancestry-adjusted Z_norm2 percentile calculator.' },
+              ],
+              resources: [
+                { uri: 'paper://prs/metadata', name: 'Paper Metadata' },
+                { uri: 'paper://prs/abstract', name: 'Methodology Summary' },
+                { uri: 'paper://prs/liftover-audit', name: 'Liftover Audit' },
+                { uri: 'paper://prs/pca-summary', name: 'PCA Summary' },
+              ],
+              prompts: [
+                { name: 'audit_clinical_prs_profile', description: 'Summarize Tier 1 clinically assessable PRS signals & landmark loci.' },
+                { name: 'inspect_ancestry_shift', description: 'Analyze AMR-vs-EUR shifts corrected by PC1-10 Z_norm2.' },
+                { name: 'explain_trait_variant_drivers', description: 'Decompose any PRS trait into its top GRCh38 SNP drivers.' },
+              ],
+            },
+            sample_prompts: [
+              'Show the top GRCh38 SNP drivers explaining Apolipoprotein B (PGS000672) and Lipoprotein(a).',
+              'Which traits exhibit the largest AMR-vs-EUR ancestry shift corrected by PC1-10 Z_norm2?',
+            ],
+          },
+        ];
+
+        const SHORT_NAMES = {
+          'spatial-metaregression': '3D Spatial Pockets',
+          'bayesian-betabinom-metaregression': 'IBD & Epi25 BBMR',
+          'height-bayesian-metaregression': 'Standing Height BGMR',
+          'bipex-bayesian-metaregression': 'BipEx v2 Bipolar',
+          'polygenic-risk-atlas': '813-Trait PRS Atlas',
+        };
+
+        let agentsList = FALLBACK_AGENTS;
+        let selectedId = 'spatial-metaregression';
+
+        function escHtml(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function attachCopyHandler(btn, getText) {
+          btn.addEventListener('click', () => {
+            navigator.clipboard.writeText(getText()).then(() => {
+              const orig = btn.textContent;
+              btn.textContent = 'Copied ✓';
+              setTimeout(() => (btn.textContent = orig), 1400);
+            });
+          });
+        }
+
+        function siteInstallCmd(agent) {
+          const fname = agent.entrypoint.script.split('/').pop();
+          return (
+            'mkdir -p ~/.rivas-paper2agent && \\\n' +
+            'curl -fsSL ' + agent.entrypoint.raw_script_url + ' -o ~/.rivas-paper2agent/' + fname + ' && \\\n' +
+            'claude mcp add ' + agent.server_name + ' --scope user -- python3 ~/.rivas-paper2agent/' + fname
+          );
+        }
+
+        function siteMcpJson(agent) {
+          const fname = agent.entrypoint.script.split('/').pop();
+          const obj = { mcpServers: {} };
+          obj.mcpServers[agent.server_name] = {
+            command: 'python3',
+            args: ['~/.rivas-paper2agent/' + fname],
+          };
+          return JSON.stringify(obj, null, 2);
+        }
+
+        function renderDetailHtml(agent, prefix) {
+          const tools = agent.capabilities.tools || [];
+          const resources = agent.capabilities.resources || [];
+          const prompts = agent.capabilities.prompts || [];
+          const cmd = siteInstallCmd(agent);
+          const jsonCfg = siteMcpJson(agent);
+          const metaUrl = agent.paper.portal_url + 'paper2agent/metadata.json';
+          const llmsUrl = agent.paper.portal_url + 'llms.txt';
+          const usageUrl = agent.paper.repo_url + '/blob/main/paper2agent/USAGE.md';
+          const valUrl = agent.paper.repo_url + '/blob/main/paper2agent/VALIDATION.md';
+
+          return (
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+              '<div>' +
+                '<div class="font-mono" style="font-size:11px;color:#4ade80;font-weight:700;">● VERIFIED MCP SERVER · <code>' + escHtml(agent.server_name) + '</code></div>' +
+                '<div style="font-size:15px;font-weight:700;color:#f8fafc;margin-top:3px;">' + escHtml(agent.paper.title) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                '<a href="' + escHtml(metaUrl) + '" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">metadata.json ↗</a>' +
+                '<a href="' + escHtml(llmsUrl) + '" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">llms.txt ↗</a>' +
+                '<a href="' + escHtml(usageUrl) + '" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">USAGE.md ↗</a>' +
+                '<a href="' + escHtml(valUrl) + '" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">VALIDATION.md ↗</a>' +
+              '</div>' +
+            '</div>' +
+            '<div style="margin-top:12px;">' +
+              '<div class="font-mono" style="font-size:10.5px;color:#94a3b8;margin-bottom:5px;text-transform:uppercase;">One-Line Claude Code Registration</div>' +
+              '<div class="p2a-code-wrap"><button type="button" class="p2a-copy-btn" id="' + prefix + '-copy-cmd">Copy</button><pre>' + escHtml(cmd) + '</pre></div>' +
+            '</div>' +
+            '<div style="margin-top:10px;">' +
+              '<div class="font-mono" style="font-size:10.5px;color:#94a3b8;margin-bottom:5px;text-transform:uppercase;">Cursor / Claude Desktop / Antigravity mcpServers JSON</div>' +
+              '<div class="p2a-code-wrap"><button type="button" class="p2a-copy-btn" id="' + prefix + '-copy-json">Copy</button><pre>' + escHtml(jsonCfg) + '</pre></div>' +
+            '</div>' +
+            '<div style="margin-top:14px;">' +
+              '<div class="font-mono" style="font-size:10.5px;color:#38bdf8;font-weight:700;text-transform:uppercase;">Verified MCP Tools (' + tools.length + ')</div>' +
+              '<div class="p2a-tool-list">' +
+                tools.map((t) => '<div class="p2a-tool-item"><code>' + escHtml(t.name) + '()</code><span style="color:#94a3b8;">' + escHtml(t.description) + '</span></div>').join('') +
+              '</div>' +
+            '</div>' +
+            '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+              '<span class="font-mono" style="font-size:10.5px;color:#c084fc;font-weight:700;margin-right:4px;">RESOURCES (' + resources.length + '):</span>' +
+              resources.map((r) => '<span class="kpi-pill" style="font-size:10.5px;">' + escHtml(r.uri) + '</span>').join('') +
+            '</div>' +
+            '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+              '<span class="font-mono" style="font-size:10.5px;color:#facc15;font-weight:700;margin-right:4px;">PROMPTS (' + prompts.length + '):</span>' +
+              prompts.map((p) => '<span class="kpi-pill" style="font-size:10.5px;">/' + escHtml(p.name) + '</span>').join('') +
+            '</div>'
+          );
+        }
+
+        // Hub code tabs
+        const hubCodeEl = document.getElementById('p2a-hub-code');
+        const hubTabs = document.querySelectorAll('#p2a-hub-tabs .p2a-tab');
+        let activeHubTab = 'claude';
+        function renderHubCode() {
+          if (hubCodeEl) hubCodeEl.textContent = HUB_SNIPPETS[activeHubTab];
+        }
+        hubTabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            hubTabs.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeHubTab = btn.getAttribute('data-hub-tab') || 'claude';
+            renderHubCode();
+          });
+        });
+        const hubCopyBtn = document.querySelector('[data-copy-target="p2a-hub-code"]');
+        if (hubCopyBtn) attachCopyHandler(hubCopyBtn, () => HUB_SNIPPETS[activeHubTab]);
+        renderHubCode();
+
+        // Render selector & detail panel
+        function renderSelector() {
+          const sel = document.getElementById('p2a-agent-selector');
+          const det = document.getElementById('p2a-detail-panel');
+          if (!sel || !det) return;
+          sel.innerHTML = agentsList
+            .map((a) => {
+              const active = a.site_id === selectedId ? ' active' : '';
+              return (
+                '<button type="button" class="p2a-agent-pill' + active + '" data-p2a-select="' + escHtml(a.site_id) + '">' +
+                  '<div class="p-title">' + escHtml(SHORT_NAMES[a.site_id] || a.site_id) + '</div>' +
+                  '<div class="p-meta">' + (a.capabilities.tools || []).length + ' tools · ✓ verified</div>' +
+                '</button>'
+              );
+            })
+            .join('');
+          sel.querySelectorAll('[data-p2a-select]').forEach((b) => {
+            b.addEventListener('click', () => {
+              selectedId = b.getAttribute('data-p2a-select');
+              renderSelector();
+            });
+          });
+          const activeAgent = agentsList.find((a) => a.site_id === selectedId) || agentsList[0];
+          det.innerHTML = renderDetailHtml(activeAgent, 'hub-det');
+          const c1 = document.getElementById('hub-det-copy-cmd');
+          const c2 = document.getElementById('hub-det-copy-json');
+          if (c1) attachCopyHandler(c1, () => siteInstallCmd(activeAgent));
+          if (c2) attachCopyHandler(c2, () => siteMcpJson(activeAgent));
+        }
+
+        // Modal wiring for per-card Paper2Agent buttons
+        const backdrop = document.getElementById('p2a-modal-backdrop');
+        const mTitle = document.getElementById('p2a-modal-title');
+        const mSub = document.getElementById('p2a-modal-subtitle');
+        const mBody = document.getElementById('p2a-modal-body');
+        const mClose = document.getElementById('p2a-modal-close');
+
+        function openModal(siteId) {
+          const agent = agentsList.find((a) => a.site_id === siteId) || agentsList[0];
+          if (!agent || !backdrop) return;
+          mTitle.textContent = SHORT_NAMES[agent.site_id] || agent.site_id;
+          mSub.textContent = agent.paper.title;
+          mBody.innerHTML = renderDetailHtml(agent, 'modal-det');
+          const c1 = document.getElementById('modal-det-copy-cmd');
+          const c2 = document.getElementById('modal-det-copy-json');
+          if (c1) attachCopyHandler(c1, () => siteInstallCmd(agent));
+          if (c2) attachCopyHandler(c2, () => siteMcpJson(agent));
+          backdrop.classList.add('open');
+        }
+        function closeModal() {
+          if (backdrop) backdrop.classList.remove('open');
+        }
+        document.querySelectorAll('[data-p2a-open]').forEach((btn) => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-p2a-open')));
+        });
+        if (mClose) mClose.addEventListener('click', closeModal);
+        if (backdrop) {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeModal();
+        });
+
+        renderSelector();
+        fetch('./paper2agent/registry.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((reg) => {
+            if (reg && Array.isArray(reg.paper_agents) && reg.paper_agents.length) {
+              agentsList = reg.paper_agents;
+              renderSelector();
+            }
+          })
+          .catch(() => {});
       })();
     </script>
   </body>

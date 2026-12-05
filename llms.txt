@@ -1,0 +1,46 @@
+# Manuel A. Rivas — Stanford DBDS Research Portal & Paper2Agent Hub
+
+> Five interactive Agentic AI genomic discovery websites equipped with verified Model Context Protocol (MCP) Paper2Agent servers.
+
+- Main Portal: https://marivascruz.github.io/
+- Paper2Agent Hub UI: https://marivascruz.github.io/#paper2agent
+- Paper2Agent Registry (JSON): https://marivascruz.github.io/paper2agent/registry.json
+- Well-Known Discovery Endpoint: https://marivascruz.github.io/.well-known/paper2agent.json
+- Unified All-5-Papers MCP Server: https://raw.githubusercontent.com/marivascruz/marivascruz.github.io/master/paper2agent/rivas_lab_mcp.py
+
+## One-Line Claude Code Setup (All 5 Papers)
+```bash
+mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/marivascruz/marivascruz.github.io/master/paper2agent/rivas_lab_mcp.py -o ~/.rivas-paper2agent/rivas_lab_mcp.py && claude mcp add rivas-lab-paper2agent --scope user -- python3 ~/.rivas-paper2agent/rivas_lab_mcp.py
+```
+
+## Agentic AI Websites & Individual Paper2Agent Endpoints
+- **Three-Dimensional Spatial Bayesian Meta-Regression on AlphaFold Structures Uncovers Missed Disease Signals**
+  - Portal: https://marivascruz.github.io/spatial-metaregression/
+  - Manuscript PDF: https://marivascruz.github.io/spatial-metaregression/docs/spatial_metaregression_manuscript.pdf
+  - Paper2Agent Metadata: https://marivascruz.github.io/spatial-metaregression/paper2agent/metadata.json
+  - Site llms.txt: https://marivascruz.github.io/spatial-metaregression/llms.txt
+  - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/spatial-metaregression/main/paper2agent/src/spatial_metaregression_mcp.py
+- **Covariate-Informed Bayesian Beta-Binomial Meta-Regression Eliminates Giant-Gene Drift and Uncovers Missed Rare-Variant Disease Genes**
+  - Portal: https://marivascruz.github.io/bayesian-betabinom-metaregression/
+  - Manuscript PDF: https://marivascruz.github.io/bayesian-betabinom-metaregression/docs/bayesian_betabinom_metaregression_manuscript.pdf
+  - Paper2Agent Metadata: https://marivascruz.github.io/bayesian-betabinom-metaregression/paper2agent/metadata.json
+  - Site llms.txt: https://marivascruz.github.io/bayesian-betabinom-metaregression/llms.txt
+  - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/bayesian-betabinom-metaregression/main/paper2agent/src/bbmr_ibd_epi25_mcp.py
+- **Exact Bayesian Gaussian Meta-Regression of 826,066 Exomes Uncovers 43 New Standing Height Genes**
+  - Portal: https://marivascruz.github.io/height-bayesian-metaregression/
+  - Manuscript PDF: https://marivascruz.github.io/height-bayesian-metaregression/docs/height_bayesian_metaregression_manuscript.pdf
+  - Paper2Agent Metadata: https://marivascruz.github.io/height-bayesian-metaregression/paper2agent/metadata.json
+  - Site llms.txt: https://marivascruz.github.io/height-bayesian-metaregression/llms.txt
+  - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/height-bayesian-metaregression/main/paper2agent/src/height_bgmr_mcp.py
+- **Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder**
+  - Portal: https://marivascruz.github.io/bipex-bayesian-metaregression/
+  - Manuscript PDF: https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf
+  - Paper2Agent Metadata: https://marivascruz.github.io/bipex-bayesian-metaregression/paper2agent/metadata.json
+  - Site llms.txt: https://marivascruz.github.io/bipex-bayesian-metaregression/llms.txt
+  - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/bipex-bayesian-metaregression/main/paper2agent/src/bipex_bbmr_mcp.py
+- **Whole-Genome GRCh38 Sparse Polygenic Risk Evaluation Across 813 Traits with 1000 Genomes PC1-10 Ancestry Calibration**
+  - Portal: https://marivascruz.github.io/polygenic-risk-atlas/
+  - Manuscript PDF: https://marivascruz.github.io/polygenic-risk-atlas/docs/Manuel_Rivas_813_PRS_Methodology.pdf
+  - Paper2Agent Metadata: https://marivascruz.github.io/polygenic-risk-atlas/paper2agent/metadata.json
+  - Site llms.txt: https://marivascruz.github.io/polygenic-risk-atlas/llms.txt
+  - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/polygenic-risk-atlas/main/paper2agent/src/prs_atlas_mcp.py
