@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-Unified Rivas Lab Paper2Agent MCP Server (All 6 Agentic AI Websites on marivascruz.github.io)
+Unified Rivas Lab Paper2Agent MCP Server (All 7 Agentic AI Websites on marivascruz.github.io)
 Portal: https://marivascruz.github.io/#paper2agent
 Registry: https://marivascruz.github.io/paper2agent/registry.json
 
 Connects Claude Code, Claude Desktop, Cursor, Gemini CLI, Windsurf, or Antigravity
-to all six Stanford Rivas Lab agentic AI websites in one zero-dependency MCP server:
-  1. mechanistic-spatial-metaregression — Mechanistic 3D Spatial Meta-Regression (RaSP ddG + ESM-1b + AF)
-  2. spatial-metaregression             — 3D Spatial Bayesian Meta-Regression on AlphaFold Pockets
-  3. bayesian-betabinom-metaregression  — Two-Equation BBMR (IBD & Epi25)
-  4. height-bayesian-metaregression     — Standing Height Exact Conjugate BGMR (N = 826,066 WES)
-  5. bipex-bayesian-metaregression      — BipEx v2 Bipolar Disorder BBMR (64,435 cases / 168,101 ctrls)
-  6. polygenic-risk-atlas               — 813-Trait GRCh38 Sparse Polygenic Risk Atlas (1000G Z_norm2)
+to all seven Stanford Rivas Lab agentic AI websites in one zero-dependency MCP server:
+  1. multimer-interface-metaregression  — Biological Assemblies, PPI/DNA Interfaces & PAE-Weighted 3D Meta-Regression
+  2. mechanistic-spatial-metaregression — Mechanistic 3D Spatial Meta-Regression (RaSP ddG + ESM-1b + AF)
+  3. spatial-metaregression             — 3D Spatial Bayesian Meta-Regression on AlphaFold Pockets
+  4. bayesian-betabinom-metaregression  — Two-Equation BBMR (IBD & Epi25)
+  5. height-bayesian-metaregression     — Standing Height Exact Conjugate BGMR (N = 826,066 WES)
+  6. bipex-bayesian-metaregression      — BipEx v2 Bipolar Disorder BBMR (64,435 cases / 168,101 ctrls)
+  7. polygenic-risk-atlas               — 813-Trait GRCh38 Sparse Polygenic Risk Atlas (1000G Z_norm2)
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 SERVER_NAME = "rivas-lab-paper2agent"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.2.0"
 PROTOCOL_VERSION = "2024-11-05"
 
 HUB_BASE_URL = "https://marivascruz.github.io"
@@ -35,6 +36,20 @@ CACHE_ROOT = Path.home() / ".cache" / "rivas-paper2agent"
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 
 PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
+    "multimer-interface-metaregression": {
+        "site_id": "multimer-interface-metaregression",
+        "name": "Multimer, PPI/DNA Interface & PAE-Weighted 3D Meta-Regression (q-sBBMR, q-sBGMR-RE, ppi-sBBMR, ppi-sBGMR-RE)",
+        "paper_title": "Biological Assemblies, Protein-Protein and Nucleic-Acid Interfaces, and PAE-Weighted Three-Dimensional Spatial Meta-Regression Uncover Cross-Chain Disease Complexes Across 1.1 Million Exomes",
+        "preprint_id": None,
+        "site_url": "https://marivascruz.github.io/multimer-interface-metaregression/",
+        "manuscript_pdf": "https://marivascruz.github.io/multimer-interface-metaregression/docs/multimer_interface_metaregression_manuscript.pdf",
+        "repo_url": "https://github.com/marivascruz/multimer-interface-metaregression",
+        "package_url": "https://github.com/marivascruz/multimer-interface-metaregression",
+        "metadata_url": "https://marivascruz.github.io/multimer-interface-metaregression/paper2agent/metadata.json",
+        "mcp_script": "paper2agent/src/multimer_interface_mcp.py",
+        "data_base_url": "https://marivascruz.github.io/multimer-interface-metaregression/data",
+        "local_data_subdir": "docs/data",
+    },
     "mechanistic-spatial-metaregression": {
         "site_id": "mechanistic-spatial-metaregression",
         "name": "Mechanistic 3D Spatial Bayesian Meta-Regression (m-sBBMR & m-sBGMR-RE)",
@@ -161,7 +176,7 @@ def _vol_to_diam(vol_a3: Optional[float]) -> Optional[float]:
 # =========================================================================
 
 def list_paper_agents() -> Dict[str, Any]:
-    """List all six Rivas Lab agentic AI websites with Paper2Agent MCP support, manuscript PDFs, and endpoints."""
+    """List all seven Rivas Lab agentic AI websites with Paper2Agent MCP support, manuscript PDFs, and endpoints."""
     return {
         "hub": "Rivas Lab Paper2Agent Hub (Stanford DBDS)",
         "hub_url": f"{HUB_BASE_URL}/#paper2agent",
@@ -175,13 +190,25 @@ def get_paper_agent_details(site_id: str) -> Dict[str, Any]:
     """Return full Paper2Agent metadata, calibration headline stats, and standalone MCP install commands for one site.
 
     Args:
-        site_id: One of 'mechanistic-spatial-metaregression', 'spatial-metaregression', 'bayesian-betabinom-metaregression', 'height-bayesian-metaregression', 'bipex-bayesian-metaregression', 'polygenic-risk-atlas'.
+        site_id: One of 'multimer-interface-metaregression', 'mechanistic-spatial-metaregression', 'spatial-metaregression', 'bayesian-betabinom-metaregression', 'height-bayesian-metaregression', 'bipex-bayesian-metaregression', 'polygenic-risk-atlas'.
     """
     sid = site_id.strip().lower()
     if sid not in PAPER_AGENTS:
         return {"error": f"Unknown site_id '{site_id}'. Valid values: {list(PAPER_AGENTS.keys())}"}
     info = dict(PAPER_AGENTS[sid])
-    if sid == "mechanistic-spatial-metaregression":
+    if sid == "multimer-interface-metaregression":
+        p = _load_site_json(sid, "multimer_portal_data.json")
+        info["headline_stats"] = {
+            "n_proteins_any_interface": p["atlas"]["n_proteins_any_interface"],
+            "n_bidirectional_ppi_pairs": p["atlas"]["n_total_bidirectional_ppi_pairs"],
+            "n_afm_novel_ppi_pairs": p["atlas"]["n_afm_novel_ppi_pairs"],
+            "n_dpam_domains": p["atlas"]["n_dpam_domains"],
+            "n_real_full_pae_matrices": p["atlas"]["n_real_full_pae_matrices"],
+            "n_complexes_3d": len(p["structures_index"]),
+            "aggregate_power": p["aggregate_power"],
+            "aggregate_calibration": p["aggregate_calibration"],
+        }
+    elif sid == "mechanistic-spatial-metaregression":
         p = _load_site_json(sid, "mechanistic_portal_data.json")
         info["headline_stats"] = {
             "n_shared_proteins_rasp_esm1b": p["proteome_index"]["n_shared_proteins"],
@@ -235,13 +262,53 @@ def get_paper_agent_details(site_id: str) -> Dict[str, Any]:
 
 
 def search_gene_across_all_papers(gene: str) -> Dict[str, Any]:
-    """Synthesize evidence for a single gene across ALL SIX Rivas Lab agentic AI websites simultaneously.
+    """Synthesize evidence for a single gene across ALL SEVEN Rivas Lab agentic AI websites simultaneously.
 
     Args:
-        gene: HGNC gene symbol (e.g., 'FGFR3', 'SCN1A', 'NOD2', 'PCSK5', 'NPR2', 'PTPN11', 'ATP2A2', 'NCOR1', 'H1-10', 'SLC2A1', 'APOE', 'TET2').
+        gene: HGNC gene symbol (e.g., 'SYVN1', 'SEL1L', 'PTH1R', 'PTPN11', 'FGFR3', 'SCN1A', 'NOD2', 'PCSK5', 'ATP2A2', 'APOE').
     """
     gq = gene.strip().upper()
     dossier: Dict[str, Any] = {"gene": gq, "hits_by_paper": {}}
+
+    # -1. Multimer, PPI/DNA Interface & PAE-Weighted 3D Meta-Regression
+    qp = _load_site_json("multimer-interface-metaregression", "multimer_portal_data.json")
+    qp_single = []
+    for tkey, rows in qp.get("catalogs", {}).items():
+        for r in rows:
+            if str(r.get("gene_name", "")).upper() == gq:
+                qp_single.append({
+                    "trait": tkey,
+                    "group": r.get("group"),
+                    "log10_BF_mono_unified": r.get("log10_BF_mono_unified"),
+                    "log10_BF_quat_unified": r.get("log10_BF_quat_unified"),
+                    "log10_BF_quat_beyond_mono": r.get("log10_BF_quat_beyond_mono"),
+                    "dominant_channel": r.get("dominant_channel"),
+                    "top_partner_gene": r.get("top_partner_gene"),
+                    "quat_rescued_vs_mono": r.get("quat_rescued_vs_mono"),
+                })
+    qp_ppi = []
+    for tkey, rows in qp.get("ppi_complex_catalogs", {}).items():
+        for r in rows:
+            if str(r.get("gene1", "")).upper() == gq or str(r.get("gene2", "")).upper() == gq:
+                qp_ppi.append({
+                    "trait": tkey,
+                    "group": r.get("group"),
+                    "complex": f"{r.get('gene1')} <-> {r.get('gene2')}",
+                    "source": r.get("source"),
+                    "log10_BF_ppi_cond_m7": r.get("log10_BF_ppi_cond_m7"),
+                    "log10_BF_ppi_beyond_mono": r.get("log10_BF_ppi_beyond_mono"),
+                    "delta_synergy_log10BF": r.get("delta_synergy_log10BF"),
+                })
+    qp_3d = [
+        s["id"] for s in qp.get("structures_index", [])
+        if str(s.get("gene1", "")).upper() == gq or str(s.get("gene2", "")).upper() == gq
+    ]
+    if qp_single or qp_ppi or qp_3d:
+        dossier["hits_by_paper"]["multimer-interface-metaregression"] = {
+            "single_gene_quaternary_hits": qp_single,
+            "coupled_ppi_complexes": qp_ppi,
+            "exported_3d_complexes": qp_3d,
+        }
 
     # 0. Mechanistic 3D Spatial Meta-Regression (RaSP ddG + ESM-1b + AF)
     mp = _load_site_json("mechanistic-spatial-metaregression", "mechanistic_portal_data.json")
@@ -385,7 +452,7 @@ def query_site_discoveries(
     trait_or_cohort: Optional[str] = None,
     limit: int = 20,
 ) -> Dict[str, Any]:
-    """Query top discoveries or traits from any of the six Rivas Lab agentic AI websites.
+    """Query top discoveries or traits from any of the seven Rivas Lab agentic AI websites.
 
     Args:
         site_id: Target website ID (see `list_paper_agents`).
@@ -397,6 +464,22 @@ def query_site_discoveries(
     cap = max(1, min(int(limit), 100))
     q = query.strip().lower() if query else None
     tc = trait_or_cohort.strip().lower() if trait_or_cohort else None
+
+    if sid == "multimer-interface-metaregression":
+        qp = _load_site_json(sid, "multimer_portal_data.json")
+        rows = []
+        for k, v in qp.get("ppi_complex_catalogs", {}).items():
+            if tc and tc != k.lower():
+                continue
+            for r in v:
+                if q and q not in f"{r.get('gene1','')} {r.get('gene2','')}".lower():
+                    continue
+                item = dict(r)
+                item["trait_key"] = k
+                item["record_type"] = "coupled_ppi"
+                rows.append(item)
+        rows.sort(key=lambda r: float(r.get("log10_BF_ppi_cond_m7") or -99), reverse=True)
+        return {"site_id": sid, "total_matching": len(rows), "items": rows[:cap]}
 
     if sid == "mechanistic-spatial-metaregression":
         mp = _load_site_json(sid, "mechanistic_portal_data.json")
@@ -702,10 +785,13 @@ def _run_stdio_loop() -> None:
 
 def _run_self_test() -> Dict[str, Any]:
     agents = list_paper_agents()
-    assert agents["n_paper_agents"] == 6
+    assert agents["n_paper_agents"] == 7
     ptpn11 = search_gene_across_all_papers("PTPN11")
+    assert "multimer-interface-metaregression" in ptpn11["hits_by_paper"]
     assert "mechanistic-spatial-metaregression" in ptpn11["hits_by_paper"]
     assert "spatial-metaregression" in ptpn11["hits_by_paper"] and "height-bayesian-metaregression" in ptpn11["hits_by_paper"]
+    syvn1 = search_gene_across_all_papers("SYVN1")
+    assert "multimer-interface-metaregression" in syvn1["hits_by_paper"]
     scn1a = search_gene_across_all_papers("SCN1A")
     assert "bayesian-betabinom-metaregression" in scn1a["hits_by_paper"]
     atp2a2 = search_gene_across_all_papers("ATP2A2")
@@ -718,6 +804,7 @@ def _run_self_test() -> Dict[str, Any]:
         "checks": {
             "n_paper_agents": agents["n_paper_agents"],
             "ptpn11_papers": list(ptpn11["hits_by_paper"].keys()),
+            "syvn1_papers": list(syvn1["hits_by_paper"].keys()),
             "scn1a_papers": list(scn1a["hits_by_paper"].keys()),
             "atp2a2_papers": list(atp2a2["hits_by_paper"].keys()),
             "apoe_prs_traits": apoe["hits_by_paper"]["polygenic-risk-atlas"]["n_prs_traits_with_variant_driver"],
@@ -726,7 +813,7 @@ def _run_self_test() -> Dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Unified Rivas Lab Paper2Agent MCP server (all 6 agentic AI websites).")
+    parser = argparse.ArgumentParser(description="Unified Rivas Lab Paper2Agent MCP server (all 7 agentic AI websites).")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--describe", action="store_true")
     args = parser.parse_args()
