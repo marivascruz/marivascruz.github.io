@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-11T02:48:07Z",
+  "id": "paralog_v2_3b1b_explainer",
+  "title": "Paralog 3D Meta-Regression v2: Multi-Scale Superposition & Six-Phenotype Biology",
+  "subtitle": "8-chapter 3Blue1Brown-style mathematical & biological walkthrough at decisive log10 BF \u2265 3.0 (BF \u2265 1,000)",
+  "duration_label": "6:20",
+  "resolution": "1920x1080",
+  "fps": 24,
+  "voice": "en-US-AndrewNeural",
+  "video_path": "video/paralog_v2_3b1b_explainer.mp4",
+  "poster_path": "video/paralog_v2_poster.png",
+  "biology_takeaways": [
+    "23 decisive paralog families (+35% vs v1; 16 newly decisive) at log10 BF \u2265 3.0 across 2,354 verified folds & >1.1M exomes.",
+    "Multi-scale \u03c3 \u2208 {5.0, 7.5, 11.0} \u00c5 BMA + RMSD broadening + TM weights + Woodbury RE (P3) & Unified M7+3D (P4 = 14/23 wins).",
+    "Dual full-exome calibration: Null A = 5/15,944 (0.031%), Null B = 7/16,047 (0.044%), LOGO v2 = 0/938 (0.000%).",
+    "Standing Height (7\u219211, ADAMTS 12.68, NEW RISC AGO1\u20134 & 5 NEW LOGO rescues); Bipolar (3/3 strictly NEW: SOX, HMG-box, SET).",
+    "IBD subtype split exposes CD CARD (0.59\u21924.93) + 2 NEW LOGO rescues & UC crystallins; Epilepsy leaps +60% (5\u21928, SLC6 & NEW TMTC4/2/1)."
+  ],
+  "chapters": [
+    {
+      "index": 1,
+      "time_label": "0:00",
+      "seconds": 0.0,
+      "title": "Why Paralog 3D Pooling & Decisive log10 BF \u2265 3.0",
+      "subtitle": "Aligning 10,109 duplicated human proteins across 2,354 folds at 1,000:1 Bayesian evidence",
+      "takeaway": "23 decisive paralog families (+35% vs v1) across >1.1M exomes at 0.031% Null A empirical FPR."
+    },
+    {
+      "index": 2,
+      "time_label": "0:50",
+      "seconds": 49.97,
+      "title": "Kabsch 3D Superposition, Multi-Scale Kernels & Reliability Weighting",
+      "subtitle": "Rigid alignment, \u03c3 \u2208 {5.0, 7.5, 11.0} \u00c5 BMA, RMSD broadening & TM-score reliability weights",
+      "takeaway": "Uniform 3-scale BMA balances tight 5 \u00c5 active sites (6 wins), 7.5 \u00c5 pockets (9), and 11 \u00c5 interfaces (8)."
+    },
+    {
+      "index": 3,
+      "time_label": "1:41",
+      "seconds": 100.7,
+      "title": "The 5-Channel v2 Engine (P1\u2013P4, P0, LOGO v2) & Dual-Null Calibration",
+      "subtitle": "Orthogonal Schur projection, Woodbury hierarchical RE (P3), Unified M7+3D (P4) & full-exome nulls",
+      "takeaway": "P4 Unified M7+3D drives 14/23 decisive wins; Null A = 0.031%, Null B = 0.044%, LOGO v2 = 0/938."
+    },
+    {
+      "index": 4,
+      "time_label": "2:34",
+      "seconds": 153.79,
+      "title": "Standing Height (N = 826,066): Matrix, Epigenetics, RISC & 5 New LOGO Rescues",
+      "subtitle": "7 \u2192 11 decisive families (+57%), led by ADAMTS (12.68), strictly new RISC AGO1\u20134 & 6 LOGO rescues",
+      "takeaway": "Height leaps from 7 to 11 decisive folds plus 5 strictly new LOGO v2 gene rescues (SPI1, NRP1, PROP1, ATCAY, ELF1)."
+    },
+    {
+      "index": 5,
+      "time_label": "3:20",
+      "seconds": 200.08,
+      "title": "Bipolar Disorder (BipEx v2): Three-for-Three Strictly New Chromatin Folds",
+      "subtitle": "SRY-box SOX (3.52), HMG-box (3.13) & SET-domain methyltransferases (3.02 at 5 \u00c5)",
+      "takeaway": "Every single decisive Bipolar family (3/3) was invisible to all 5 prior approaches, uniting DNA bending & histone methylation."
+    },
+    {
+      "index": 6,
+      "time_label": "4:08",
+      "seconds": 248.32,
+      "title": "IBD, Crohn's (CD) & Ulcerative Colitis (UC): Why Subtype Splitting Matters",
+      "subtitle": "Combined IBD dilution (0 calls) vs CD CARD innate immunity (4.93) & UC strictly new crystallins",
+      "takeaway": "Splitting IBD exposes CD's CARD 0.59 \u2192 4.93 lift + 2 LOGO rescues and UC's 2 new crystallin folds at 0.000% Null A."
+    },
+    {
+      "index": 7,
+      "time_label": "4:52",
+      "seconds": 292.48,
+      "title": "Epilepsy (Epi25): +60% Decisive Lift Across Synaptic & ER Biology",
+      "subtitle": "5 \u2192 8 decisive families across EPI, DEE, GGE & NAFE \u2014 led by NMDA, SLC6 GABA, 14-3-3 & TMTC4/2/1",
+      "takeaway": "Epilepsy jumps +60% (5 \u2192 8 decisive, 3 strictly NEW) including P3 Woodbury RE's flagship TMTC4/2/1 win."
+    },
+    {
+      "index": 8,
+      "time_label": "5:40",
+      "seconds": 340.21,
+      "title": "Cross-Trait Synthesis: Homologous 3D Biology at Decisive Evidence",
+      "subtitle": "Six phenotype tracks, 23 decisive folds, 8 strictly new families & 8 non-circular LOGO v2 gene rescues",
+      "takeaway": "Multi-scale Kabsch 3D superposition turns rare-variant sparsity into calibrated, mechanistic structural biology."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-11T02:29:25Z",
+  "figures": [
+    {
+      "id": "fig1_paralog_v2_mathematical_framework",
+      "figure_number": 1,
+      "title": "Paralog 3D Meta-Regression v2 Mathematical Framework",
+      "subtitle": "Multi-scale \u03c3 \u2208 {5.0, 7.5, 11.0} \u00c5 BMA, RMSD broadening, TM reliability weighting, 5 channels (P0\u2013P4) & O(1) LOGO v2",
+      "caption": "End-to-end architecture of paralog_3d_engine_v2.py showing RMSD-broadened Gaussian kernels, orthogonal M7 Schur projection, P1\u2013P4 + P0 Bayesian channels, and non-circular LOGO v2 cross-paralog transfer.",
+      "category": "Methods & Architecture",
+      "png_path": "figures/fig1_paralog_v2_mathematical_framework.png",
+      "pdf_path": "figures/fig1_paralog_v2_mathematical_framework.pdf",
+      "width": 4950,
+      "height": 3180,
+      "tags": [
+        "Multi-Scale BMA",
+        "RMSD/TM Weighting",
+        "Woodbury RE (P3)",
+        "Unified M7+3D (P4)",
+        "LOGO v2"
+      ]
+    },
+    {
+      "id": "fig2_v1_vs_v2_power_and_bf3_threshold",
+      "figure_number": 2,
+      "title": "v1 \u2192 v2 Power Gain & Dual-Null Calibration at log10 BF \u2265 3.0",
+      "subtitle": "23 decisive families (+35% vs v1; 16 newly crossing \u2265 3.0) with 0.031% Null A, 0.044% Null B, and 0.000% LOGO v2 null FPR",
+      "caption": "Direct comparison of v1 vs v2 log10 Bayes factors across all 43 spotlighted families alongside winning channel/scale breakdown and exact Clopper-Pearson 95% CIs across 15,944 Null A, 16,047 Null B, and 938 LOGO v2 null tests.",
+      "category": "Power & Calibration",
+      "png_path": "figures/fig2_v1_vs_v2_power_and_bf3_threshold.png",
+      "pdf_path": "figures/fig2_v1_vs_v2_power_and_bf3_threshold.pdf",
+      "width": 4950,
+      "height": 3060,
+      "tags": [
+        "log10 BF \u2265 3.0",
+        "v1 vs v2 (+35%)",
+        "Null A 0.031%",
+        "Null B 0.044%",
+        "LOGO 0/938"
+      ]
+    },
+    {
+      "id": "fig3_six_phenotype_bf3_landscape",
+      "figure_number": 3,
+      "title": "Six-Phenotype Paralog 3D v2 Discovery Landscape",
+      "subtitle": "Dedicated breakdown across Standing Height, Bipolar Disorder, IBD, Crohn's (CD), Ulcerative Colitis (UC), and Epilepsy",
+      "caption": "Per-track v1 \u2192 v2 lift profiles against the decisive log10 BF = 3.0 gate showing winning channels (P4, P0, P3, P2), optimal kernel radii (5, 7.5, 11 \u00c5), and strictly new 5-way-audited paralog families.",
+      "category": "Six-Trait Discoveries",
+      "png_path": "figures/fig3_six_phenotype_bf3_landscape.png",
+      "pdf_path": "figures/fig3_six_phenotype_bf3_landscape.pdf",
+      "width": 4950,
+      "height": 3240,
+      "tags": [
+        "Height",
+        "Bipolar",
+        "IBD",
+        "CD",
+        "UC",
+        "Epilepsy"
+      ]
+    },
+    {
+      "id": "fig4_paralog_v2_3d_motif_spotlights",
+      "figure_number": 4,
+      "title": "Real Kabsch 3D Superposed Paralog Motif Spotlights",
+      "subtitle": "Eight flagship superposed human protein folds across Height, Bipolar, CD, UC & Epilepsy",
+      "caption": "Real AlphaFold C\u03b1 backbones superposed via Kabsch alignment onto canonical family templates highlighting winning \u03c3 \u2208 {5, 7.5, 11} \u00c5 hotspot spheres and convergent missense variants.",
+      "category": "3D Structural Spotlights",
+      "png_path": "figures/fig4_paralog_v2_3d_motif_spotlights.png",
+      "pdf_path": "figures/fig4_paralog_v2_3d_motif_spotlights.pdf",
+      "width": 5040,
+      "height": 3240,
+      "tags": [
+        "ADAMTS",
+        "RISC AGO1-4",
+        "SOX / SET",
+        "CARD NOD2",
+        "SLC6 / TMTC"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Manuel A. Rivas — Stanford DBDS Research Portal & Paper2Agent Hub
 
-> Seven interactive Agentic AI genomic discovery websites equipped with verified Model Context Protocol (MCP) Paper2Agent servers.
+> Eight interactive Agentic AI genomic discovery websites, including Paralog 3D Meta-Regression v2 and seven verified Model Context Protocol (MCP) Paper2Agent servers.
 
 - Main Portal: https://marivascruz.github.io/
 - Paper2Agent Hub UI: https://marivascruz.github.io/#paper2agent
@@ -14,6 +14,11 @@ mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/ma
 ```
 
 ## Agentic AI Websites & Individual Paper2Agent Endpoints
+- **Paralog 3D Meta-Regression v2: Multi-Scale Kabsch 3D Superposition, Reliability Weighting & Five-Channel Bayesian Inference Across >1.1 Million Exomes (log10 BF >= 3.0)**
+  - Portal: https://marivascruz.github.io/paralog-3d-metaregression/
+  - Data Bundle (JSON): https://marivascruz.github.io/paralog-3d-metaregression/data/paralog_v2_bundle.json
+  - Editorial Figures Manifest: https://marivascruz.github.io/paralog-3d-metaregression/figures/figures_manifest.json
+  - 3Blue1Brown 8-Chapter Video Manifest: https://marivascruz.github.io/paralog-3d-metaregression/video/video_manifest.json
 - **Biological Assemblies, Protein-Protein and Nucleic-Acid Interfaces, and PAE-Weighted Three-Dimensional Spatial Meta-Regression Uncover Cross-Chain Disease Complexes Across 1.1 Million Exomes**
   - Portal: https://marivascruz.github.io/multimer-interface-metaregression/
   - Manuscript PDF: https://marivascruz.github.io/multimer-interface-metaregression/docs/multimer_interface_metaregression_manuscript.pdf
