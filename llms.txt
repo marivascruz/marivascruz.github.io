@@ -14,7 +14,7 @@ mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/ma
 ```
 
 ## Agentic AI Websites & Individual Paper2Agent Endpoints
-- **Paralog 3D Meta-Regression v2: Multi-Scale Kabsch 3D Superposition, Reliability Weighting & Five-Channel Bayesian Inference Across >1.1 Million Exomes (log10 BF >= 3.0)**
+- **Paralog 3D Meta-Regression v2: 100% Pure-Bayesian Multi-Scale Kabsch 3D Superposition, PIP % & Clinical OR / cm Inference Across >1.1 Million Exomes (BF >= 1,000x / log10 BF >= 3.0)**
   - Portal: https://marivascruz.github.io/paralog-3d-metaregression/
   - Data Bundle (JSON): https://marivascruz.github.io/paralog-3d-metaregression/data/paralog_v2_bundle.json
   - Editorial Figures Manifest: https://marivascruz.github.io/paralog-3d-metaregression/figures/figures_manifest.json
