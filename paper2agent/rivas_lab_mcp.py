@@ -203,22 +203,37 @@ def get_paper_agent_details(site_id: str) -> Dict[str, Any]:
         }
     elif sid == "mechanistic-spatial-metaregression":
         p = _load_site_json(sid, "mechanistic_portal_data.json")
+        bv = p.get("biophysical_validation", {})
         info["headline_stats"] = {
-            "n_shared_proteins_rasp_esm1b": p["proteome_index"]["n_shared_proteins"],
-            "n_variants_validated": p["biophysical_validation"]["n_variants_total"],
-            "spearman_ddg_vs_esm1b": p["biophysical_validation"]["spearman_ddg_vs_neg_esm1b"],
+            "bf_threshold": p.get("bf_threshold", 3.0),
+            "n_shared_proteins_rasp_esm1b": p["proteome_index"].get("shared_canonical_uniprot", p["proteome_index"].get("n_shared_proteins")),
+            "n_variants_validated": bv.get("n_variants_total", bv.get("n_mapped_complete_missense")),
+            "spearman_ddg_vs_esm1b": bv.get("spearman_ddg_vs_neg_esm1b", bv.get("spearman_corr", {}).get("ddg_rasp", {}).get("neg_esm1b")),
             "n_structures_3d": len(p["structures_index"]),
-            "power_benchmarks": {k: {"flat": v["n_unique_flat_ge2"], "v2": v["n_unique_v2_ge2"], "v3_mech": v["n_unique_mech_ge2"], "new_vs_v2": v["n_newly_rescued_vs_v2"]} for k, v in p["power_benchmarks"].items()},
-            "perm_null_fprs": {k: v["perm_fpr_mech_cond_ge2"] for k, v in p["perm_nulls"].items()},
+            "headline_totals": p.get("headline_totals", {}),
+            "power_benchmarks": {
+                k: {
+                    "flat": v.get("n_unique_nonspatial_gt3", v.get("n_unique_flat_ge2")),
+                    "v2": v.get("n_unique_v2_gt3", v.get("n_unique_v2_ge2")),
+                    "v3_mech": v.get("n_unique_mech_gt3", v.get("n_unique_mech_ge2")),
+                    "rescued_vs_ns": v.get("n_unique_rescued_mech_vs_ns"),
+                    "new_vs_v2": v.get("n_unique_newly_rescued_vs_v2", v.get("n_newly_rescued_vs_v2")),
+                }
+                for k, v in p["power_benchmarks"].items()
+            },
+            "perm_null_fprs_gt3": {k: v.get("perm_fpr_mech_cond_gt3", v.get("perm_fpr_mech_cond_ge2")) for k, v in p["perm_nulls"].items()},
         }
     elif sid == "spatial-metaregression":
         p = _load_site_json(sid, "spatial_portal_data.json")
         info["headline_stats"] = {
+            "bf_threshold": p.get("bf_threshold", 3.0),
+            "filter_rule": p.get("filter_rule"),
             "n_pdbs": p["atlas"]["n_pdbs_processed"],
             "n_total_pockets": p["atlas"]["n_total_pockets"],
             "n_prime_pockets": p["atlas"]["n_pockets_D_ge_070"],
+            "n_unique_3d_rescued_gt3": p.get("verified_counts", {}).get("total_unique_rescued_gt3"),
             "n_structures_3d": len(p["structures_index"]),
-            "height_sbgmr_re_perm_fp": p["cohorts"]["height"]["perm_null"]["perm_n_spatial_cond_ge2"],
+            "height_sbgmr_re_perm_fp_gt3": p["cohorts"]["height"]["perm_null"].get("perm_n_spatial_cond_gt3", 0),
         }
     elif sid == "bayesian-betabinom-metaregression":
         c = _load_site_json(sid, "calibration.json")
@@ -258,7 +273,7 @@ def search_gene_across_all_papers(gene: str) -> Dict[str, Any]:
     """Synthesize evidence for a single gene across ALL SEVEN Rivas Lab agentic AI websites simultaneously.
 
     Args:
-        gene: HGNC gene symbol (e.g., 'SYVN1', 'SEL1L', 'PTH1R', 'PTPN11', 'FGFR3', 'SCN1A', 'NOD2', 'PCSK5', 'ATP2A2', 'APOE').
+        gene: HGNC gene symbol (e.g., 'ASH1L', 'PCSK5', 'SEL1L', 'CTSS', 'STC2', 'PTPN11', 'FGFR3', 'SCN1A', 'NOD2', 'ATP2A2', 'APOE').
     """
     gq = gene.strip().upper()
     dossier: Dict[str, Any] = {"gene": gq, "hits_by_paper": {}}
@@ -306,23 +321,26 @@ def search_gene_across_all_papers(gene: str) -> Dict[str, Any]:
     # 0. Mechanistic 3D Spatial Meta-Regression (RaSP ddG + ESM-1b + AF)
     mp = _load_site_json("mechanistic-spatial-metaregression", "mechanistic_portal_data.json")
     mp_hits = []
-    for tkey, rows in mp.get("catalogs", {}).items():
-        for r in rows:
-            if str(r.get("gene_name", "")).upper() == gq:
-                mp_hits.append({
-                    "trait": tkey,
-                    "group": r.get("group"),
-                    "log10_BF_v2_unified": r.get("log10_BF_v2_unified"),
-                    "log10_BF_mech_unified": r.get("log10_BF_mech_unified"),
-                    "log10_BF_mech_cond": r.get("log10_BF_mech_cond"),
-                    "delta_BF_mech_vs_v2": r.get("delta_BF_mech_vs_v2"),
-                    "mechanism_class": r.get("mechanism_class"),
-                    "therapeutic_modality": r.get("therapeutic_modality"),
-                    "winning_mech_channel": r.get("winning_mech_channel"),
-                    "top_pocket_mean_ddg": r.get("top_pocket_mean_ddg"),
-                    "top_pocket_mean_esm1b": r.get("top_pocket_mean_esm1b"),
-                    "mech_newly_rescued_vs_v2": r.get("mech_newly_rescued_vs_v2"),
-                })
+    if isinstance(mp.get("catalog"), list):
+        mp_iter = [(r.get("trait", ""), r) for r in mp["catalog"]]
+    else:
+        mp_iter = [(tkey, r) for tkey, rows in mp.get("catalogs", {}).items() for r in rows]
+    for tkey, r in mp_iter:
+        if str(r.get("gene_name", "")).upper() == gq:
+            mp_hits.append({
+                "trait": tkey,
+                "group": r.get("group"),
+                "log10_BF_v2_unified": r.get("log10_BF_v2_unified"),
+                "log10_BF_mech_unified": r.get("log10_BF_mech_unified"),
+                "log10_BF_mech_cond": r.get("log10_BF_mech_cond"),
+                "delta_BF_mech_vs_v2": r.get("delta_BF_mech_vs_v2"),
+                "mechanism_class": r.get("mechanism_class"),
+                "therapeutic_modality": r.get("therapeutic_modality"),
+                "winning_mech_channel": r.get("winning_mech_channel", r.get("dominant_channel")),
+                "top_pocket_mean_ddg": r.get("top_pocket_mean_ddg"),
+                "top_pocket_mean_esm1b": r.get("top_pocket_mean_esm1b"),
+                "mech_newly_rescued_vs_v2": r.get("mech_newly_rescued_vs_v2"),
+            })
     has_mech_3d = [s["id"] for s in mp.get("structures_index", []) if str(s.get("gene_name", "")).upper() == gq]
     if mp_hits or has_mech_3d:
         dossier["hits_by_paper"]["mechanistic-spatial-metaregression"] = {
@@ -461,23 +479,7 @@ def query_site_discoveries(
     if sid == "multimer-interface-metaregression":
         qp = _load_site_json(sid, "multimer_portal_data.json")
         rows = []
-        for k, v in qp.get("ppi_complex_catalogs", {}).items():
-            if tc and tc != k.lower():
-                continue
-            for r in v:
-                if q and q not in f"{r.get('gene1','')} {r.get('gene2','')}".lower():
-                    continue
-                item = dict(r)
-                item["trait_key"] = k
-                item["record_type"] = "coupled_ppi"
-                rows.append(item)
-        rows.sort(key=lambda r: float(r.get("log10_BF_ppi_cond_m7") or -99), reverse=True)
-        return {"site_id": sid, "total_matching": len(rows), "items": rows[:cap]}
-
-    if sid == "mechanistic-spatial-metaregression":
-        mp = _load_site_json(sid, "mechanistic_portal_data.json")
-        rows = []
-        for k, v in mp.get("catalogs", {}).items():
+        for k, v in qp.get("catalogs", {}).items():
             if tc and tc != k.lower():
                 continue
             for r in v:
@@ -485,9 +487,35 @@ def query_site_discoveries(
                     continue
                 item = dict(r)
                 item["trait_key"] = k
+                item["record_type"] = "single_gene_quaternary"
                 rows.append(item)
+        rows.sort(key=lambda r: float(r.get("log10_BF_quat_unified") or -99), reverse=True)
+        return {
+            "site_id": sid,
+            "bf_threshold": qp.get("bf_threshold", 3.0),
+            "coupled_ppi_gt3_count": 0,
+            "max_observed_ppi_bf": qp.get("max_observed_ppi_bf", 2.72),
+            "total_matching": len(rows),
+            "items": rows[:cap],
+        }
+
+    if sid == "mechanistic-spatial-metaregression":
+        mp = _load_site_json(sid, "mechanistic_portal_data.json")
+        rows = []
+        if isinstance(mp.get("catalog"), list):
+            mp_iter = [(str(r.get("trait", "")), r) for r in mp["catalog"]]
+        else:
+            mp_iter = [(k, r) for k, v in mp.get("catalogs", {}).items() for r in v]
+        for k, r in mp_iter:
+            if tc and tc != k.lower():
+                continue
+            if q and q not in str(r.get("gene_name", "")).lower():
+                continue
+            item = dict(r)
+            item["trait_key"] = k
+            rows.append(item)
         rows.sort(key=lambda r: float(r.get("log10_BF_mech_unified") or -99), reverse=True)
-        return {"site_id": sid, "total_matching": len(rows), "items": rows[:cap]}
+        return {"site_id": sid, "bf_threshold": mp.get("bf_threshold", 3.0), "total_matching": len(rows), "items": rows[:cap]}
 
     if sid == "spatial-metaregression":
         sp = _load_site_json(sid, "spatial_portal_data.json")
@@ -502,8 +530,8 @@ def query_site_discoveries(
                 item["trait_key"] = k
                 item["eq_diameter_A"] = _vol_to_diam(r.get("vol_A3"))
                 rows.append(item)
-        rows.sort(key=lambda r: float(r.get("spatial_cond") or -99), reverse=True)
-        return {"site_id": sid, "total_matching": len(rows), "items": rows[:cap]}
+        rows.sort(key=lambda r: float(r.get("best_spatial") or r.get("spatial_cond") or -99), reverse=True)
+        return {"site_id": sid, "bf_threshold": sp.get("bf_threshold", 3.0), "filter_rule": sp.get("filter_rule"), "total_matching": len(rows), "items": rows[:cap]}
 
     if sid == "bayesian-betabinom-metaregression":
         rows = list(_load_site_json(sid, "discoveries_4axis.json"))
@@ -547,7 +575,7 @@ def inspect_3d_protein_pocket(gene: str, trait: Optional[str] = None, top_mutati
     """Inspect a spotlight protein's 3D AlphaFold pocket geometry, ligands, and top driving mutations from spatial-metaregression.
 
     Args:
-        gene: Gene symbol (e.g., 'PCSK5', 'NPR2', 'PTPN11', 'FGFR3', 'SHANK1', 'SPTBN4', 'GRIN1', 'MINDY2').
+        gene: Gene symbol (e.g., 'ASH1L', 'PCSK5', 'LOX', 'KMT2A', 'CTSS', 'CACNA1A', 'CAPN5', 'SEL1L', 'MINDY2').
         trait: Optional trait filter ('bipolar', 'epilepsy', 'ibd', 'height').
         top_mutations: Number of top driving mutations to return.
     """
@@ -611,7 +639,7 @@ RESOURCES: Dict[str, Dict[str, Any]] = {
     "paper://rivas-lab/registry": {
         "name": "Rivas Lab Paper2Agent Registry",
         "mimeType": "application/json",
-        "description": "Complete machine-readable registry of all 6 Rivas Lab Paper2Agent MCP servers.",
+        "description": "Complete machine-readable registry of all 7 Rivas Lab Paper2Agent MCP servers.",
         "loader": list_paper_agents,
     },
     "paper://rivas-lab/llms-txt": {
@@ -631,9 +659,9 @@ PROMPTS: Dict[str, Dict[str, Any]] = {
         "description": "Generate an integrated multi-paper dossier for a gene across Mechanistic 3D (RaSP/ESM-1b), 3D AlphaFold pockets, IBD/Epi25, Standing Height, BipEx v2, and 813-Trait PRS.",
         "arguments": [{"name": "gene", "description": "HGNC gene symbol (e.g., FGFR3, SCN1A, PTPN11, PCSK5, ATP2A2, NOD2, APOE)", "required": True}],
         "builder": lambda args: (
-            f"Call `search_gene_across_all_papers(gene='{args.get('gene', 'PTPN11')}')` and if exported in "
-            f"spatial-metaregression also call `inspect_3d_protein_pocket(gene='{args.get('gene', 'PTPN11')}')`. "
-            "Synthesize rare-variant, 3D structural pocket, biophysical RaSP ddG/ESM-1b mechanism, and polygenic evidence across all six Rivas Lab portals."
+            f"Call `search_gene_across_all_papers(gene='{args.get('gene', 'PCSK5')}')` and if exported in "
+            f"spatial-metaregression also call `inspect_3d_protein_pocket(gene='{args.get('gene', 'PCSK5')}')`. "
+            "Synthesize rare-variant, 3D structural pocket, biophysical RaSP ddG/ESM-1b mechanism, and polygenic evidence across all seven Rivas Lab portals."
         ),
     },
     "compare_spatial_vs_nonspatial_methods": {
@@ -646,7 +674,7 @@ PROMPTS: Dict[str, Dict[str, Any]] = {
         ),
     },
     "reproduce_rivas_lab_discovery": {
-        "description": "Walk through reproducing headline findings from any of the six Rivas Lab agentic AI websites.",
+        "description": "Walk through reproducing headline findings from any of the seven Rivas Lab agentic AI websites.",
         "arguments": [{"name": "site_id", "description": "Website ID (e.g., mechanistic-spatial-metaregression, spatial-metaregression, height-bayesian-metaregression)", "required": True}],
         "builder": lambda args: (
             f"Call `get_paper_agent_details(site_id='{args.get('site_id', 'mechanistic-spatial-metaregression')}')` and "
@@ -779,12 +807,14 @@ def _run_stdio_loop() -> None:
 def _run_self_test() -> Dict[str, Any]:
     agents = list_paper_agents()
     assert agents["n_paper_agents"] == 7
+    pcsk5 = search_gene_across_all_papers("PCSK5")
+    assert "multimer-interface-metaregression" in pcsk5["hits_by_paper"]
+    assert "mechanistic-spatial-metaregression" in pcsk5["hits_by_paper"]
+    assert "spatial-metaregression" in pcsk5["hits_by_paper"]
     ptpn11 = search_gene_across_all_papers("PTPN11")
     assert "multimer-interface-metaregression" in ptpn11["hits_by_paper"]
     assert "mechanistic-spatial-metaregression" in ptpn11["hits_by_paper"]
-    assert "spatial-metaregression" in ptpn11["hits_by_paper"] and "height-bayesian-metaregression" in ptpn11["hits_by_paper"]
-    syvn1 = search_gene_across_all_papers("SYVN1")
-    assert "multimer-interface-metaregression" in syvn1["hits_by_paper"]
+    assert "height-bayesian-metaregression" in ptpn11["hits_by_paper"]
     scn1a = search_gene_across_all_papers("SCN1A")
     assert "bayesian-betabinom-metaregression" in scn1a["hits_by_paper"]
     atp2a2 = search_gene_across_all_papers("ATP2A2")
@@ -796,8 +826,8 @@ def _run_self_test() -> Dict[str, Any]:
         "status": "PASSED",
         "checks": {
             "n_paper_agents": agents["n_paper_agents"],
+            "pcsk5_papers": list(pcsk5["hits_by_paper"].keys()),
             "ptpn11_papers": list(ptpn11["hits_by_paper"].keys()),
-            "syvn1_papers": list(syvn1["hits_by_paper"].keys()),
             "scn1a_papers": list(scn1a["hits_by_paper"].keys()),
             "atp2a2_papers": list(atp2a2["hits_by_paper"].keys()),
             "apoe_prs_traits": apoe["hits_by_paper"]["polygenic-risk-atlas"]["n_prs_traits_with_variant_driver"],

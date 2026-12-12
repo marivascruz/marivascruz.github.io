@@ -5,7 +5,7 @@
   "author": "Manuel A. Rivas",
   "affiliation": "Department of Biomedical Data Science, Stanford University",
   "inspired_by": "Paper2Agent (Miao & Zou, Stanford University; github.com/jmiao24/Paper2Agent)",
-  "updated_at": "2026-12-06T05:34:21Z",
+  "updated_at": "2026-12-12T17:39:11Z",
   "unified_mcp_server": {
     "server_name": "rivas-lab-paper2agent",
     "version": "1.2.0",
@@ -65,28 +65,27 @@
     ],
     "validation": {
       "status": "PASSED",
-      "verified_at": "2026-12-06T05:34:21Z",
+      "verified_at": "2026-12-12T17:39:11Z",
       "self_test_checks": {
         "n_paper_agents": 7,
+        "pcsk5_papers": [
+          "multimer-interface-metaregression",
+          "mechanistic-spatial-metaregression",
+          "spatial-metaregression"
+        ],
         "ptpn11_papers": [
           "multimer-interface-metaregression",
           "mechanistic-spatial-metaregression",
-          "spatial-metaregression",
           "height-bayesian-metaregression"
-        ],
-        "syvn1_papers": [
-          "multimer-interface-metaregression"
         ],
         "scn1a_papers": [
           "multimer-interface-metaregression",
           "mechanistic-spatial-metaregression",
-          "spatial-metaregression",
           "bayesian-betabinom-metaregression"
         ],
         "atp2a2_papers": [
           "multimer-interface-metaregression",
           "mechanistic-spatial-metaregression",
-          "spatial-metaregression",
           "bipex-bayesian-metaregression"
         ],
         "apoe_prs_traits": 18
@@ -132,15 +131,15 @@
           },
           {
             "name": "search_quaternary_interface_discoveries",
-            "description": "Search single-gene quaternary PPI, Homomer, DNA/RNA, and PAE-weighted 3D discoveries across all 4 exome cohorts."
+            "description": "Search strictly > 3.0 (log10_BF_quat_unified > 3.0) single-gene quaternary PPI, Homomer, DNA/RNA, and PAE-weighted 3D discoveries (203 unique hits across 4 cohorts)."
           },
           {
             "name": "search_coupled_ppi_complexes",
-            "description": "Search cross-gene coupled two-protein PPI interface complexes (ppi-sBBMR & ppi-sBGMR-RE) across all 4 cohorts."
+            "description": "Search cross-gene coupled two-protein PPI interface complexes strictly at log10 BF > 3.0 (0 complexes exceed 3.0; max observed = 2.72 across 60,012 tested pairs)."
           },
           {
             "name": "list_available_3d_complexes",
-            "description": "List all exported multi-chain 3D biological assemblies, PDB IDs, pDockQ, contact bridges, and PAE heatmaps."
+            "description": "List all 36 strictly > 3.0 exported 3D biological assemblies, PDB IDs, pDockQ, contact bridges, and AFv6 PAE heatmaps."
           },
           {
             "name": "inspect_3d_multimer_complex",
@@ -169,7 +168,7 @@
           },
           {
             "uri": "paper://multimer-interface-metaregression/manuscript-links",
-            "name": "Portal & Code Links",
+            "name": "Portal, Video & Code Links",
             "mimeType": "application/json"
           }
         ],
@@ -196,12 +195,12 @@
       ],
       "validation": {
         "status": "PASSED",
-        "verified_at": "2026-12-06T05:22:48Z",
+        "verified_at": "2026-12-12T17:25:39Z",
         "self_test_checks": {
           "proteins_with_interfaces": 8072,
           "bidirectional_ppi_pairs": 9793,
-          "complexes_3d": 56,
-          "sample_complex": "height_ppi_PTH_PTH1R",
+          "complexes_3d": 36,
+          "sample_complex": "height_hetero_ppi_STC2",
           "pae_demo_D_PAE_A": 24.166,
           "synergy_demo_log10BF": 1.9101
         },
@@ -242,7 +241,7 @@
           },
           {
             "name": "search_mechanistic_discoveries",
-            "description": "Search mechanistic 3D spatial discoveries across Bipolar, Epilepsy, IBD, and Standing Height."
+            "description": "Search strictly > 3.0 (log10_BF_mech_unified > 3.0) mechanistic 3D spatial discoveries across Bipolar, Epilepsy, IBD, and Standing Height."
           },
           {
             "name": "inspect_3d_mechanistic_protein",
@@ -310,12 +309,12 @@
       ],
       "validation": {
         "status": "PASSED",
-        "verified_at": "2026-12-06T02:52:19Z",
+        "verified_at": "2026-12-12T17:25:39Z",
         "self_test_checks": {
           "rasp_proteins": 20504,
           "esm1b_proteins": 20335,
-          "structures_3d": 48,
-          "sample_3d_gene": "bipolar:TRIM38",
+          "structures_3d": 52,
+          "sample_3d_gene": "height:PTP4A2",
           "gof_func_score": 2.324,
           "lof_ddg_score": 2.5333
         },
@@ -356,11 +355,11 @@
           },
           {
             "name": "search_spatial_discoveries",
-            "description": "Search the 311 trait-gene 3D spatial pocket catalog across Bipolar, Epilepsy, IBD, and Standing Height."
+            "description": "Search the 29 strictly 3D-rescued (best_sp > 3.0 & non-spatial <= 3.0) trait-gene discoveries across Bipolar, Epilepsy, IBD, and Standing Height."
           },
           {
             "name": "list_available_3d_structures",
-            "description": "List all 44 spotlight proteins with exported 3D AlphaFold coordinates, pockets, and driving mutations."
+            "description": "List all 28 strictly 3D-rescued (>3 & NS<=3) spotlight proteins with zero-empty-pocket 3D AlphaFold coordinates and driving mutations."
           },
           {
             "name": "inspect_3d_protein_structure",
@@ -404,7 +403,7 @@
         "prompts": [
           {
             "name": "reproduce_standing_height_re_calibration",
-            "description": "Verify the sBGMR-RE permutation null calibration and top rescued Standing Height discoveries (PCSK5, ASH1L, NPR2, PTPN11)."
+            "description": "Verify the sBGMR-RE permutation null calibration (>3.0) and top 3D-rescued Standing Height discoveries (ASH1L, PCSK5, LOX, KMT2A, UHRF1, DOT1L)."
           },
           {
             "name": "investigate_druggable_pocket",
@@ -423,13 +422,15 @@
       ],
       "validation": {
         "status": "PASSED",
-        "verified_at": "2026-12-05T20:05:27Z",
+        "verified_at": "2026-12-12T17:25:39Z",
         "self_test_checks": {
           "pdbs_processed": 21686,
           "total_pockets": 163171,
-          "height_sbgmr_re_perm_fp": 4,
+          "height_sbgmr_re_perm_fp_gt3": 0,
+          "rescued_3d_structures": 28,
           "pcsk5_top_mutations": 10,
-          "whitespace_pockets": 80,
+          "ash1l_top_mutations": 10,
+          "whitespace_pockets": 9,
           "pcsk5_diameter_A": 15.776,
           "sbgmr_re_spike_dampened_log10BF": 9.7822
         },
