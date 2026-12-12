@@ -20,7 +20,7 @@ mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/ma
   - Data Bundle (JSON): https://marivascruz.github.io/paralog-3d-metaregression/data/paralog_v2_bundle.json
   - Editorial Figures Manifest: https://marivascruz.github.io/paralog-3d-metaregression/figures/figures_manifest.json
   - 3Blue1Brown 8-Chapter Video Manifest: https://marivascruz.github.io/paralog-3d-metaregression/video/video_manifest.json
-- **Biological Assemblies, PPI/DNA Interfaces, and PAE-Weighted 3D Spatial Bayesian Meta-Regression Strictly at log10 BF > 3.0 (203 Single-Gene Hits, +10 vs Flat, 0/65,303 Null FP, 0 Coupled PPIs > 3.0, 36 Live 3D Assemblies)**
+- **Biological Assemblies, PPI/DNA Interfaces, and PAE-Weighted 3D Spatial Bayesian Meta-Regression — Strictly Multimer/PPI-Only Discoveries at log10 BF > 3.0 Missed by Solo-Gene Flat & Monomer 3D (8 Discoveries: 5 Inter-Chain PPI/Homomer/Interface + 3 PAE Rigid Domains, 1/71,268 Null FP, 0 Coupled PPIs > 3.0, 8 Live 3D Assemblies)**
   - Portal: https://marivascruz.github.io/multimer-interface-metaregression/
   - Paper2Agent Metadata: https://marivascruz.github.io/multimer-interface-metaregression/paper2agent/metadata.json
   - Site llms.txt: https://marivascruz.github.io/multimer-interface-metaregression/llms.txt

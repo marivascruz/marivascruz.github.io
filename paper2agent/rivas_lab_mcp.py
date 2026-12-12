@@ -192,6 +192,8 @@ def get_paper_agent_details(site_id: str) -> Dict[str, Any]:
     if sid == "multimer-interface-metaregression":
         p = _load_site_json(sid, "multimer_portal_data.json")
         info["headline_stats"] = {
+            "bf_threshold": p.get("bf_threshold", 3.0),
+            "filter_rule": p.get("filter_rule"),
             "n_proteins_any_interface": p["atlas"]["n_proteins_any_interface"],
             "n_bidirectional_ppi_pairs": p["atlas"]["n_total_bidirectional_ppi_pairs"],
             "n_afm_novel_ppi_pairs": p["atlas"]["n_afm_novel_ppi_pairs"],
@@ -273,7 +275,7 @@ def search_gene_across_all_papers(gene: str) -> Dict[str, Any]:
     """Synthesize evidence for a single gene across ALL SEVEN Rivas Lab agentic AI websites simultaneously.
 
     Args:
-        gene: HGNC gene symbol (e.g., 'ASH1L', 'PCSK5', 'SEL1L', 'CTSS', 'STC2', 'PTPN11', 'FGFR3', 'SCN1A', 'NOD2', 'ATP2A2', 'APOE').
+        gene: HGNC gene symbol (e.g., 'DOT1L', 'CDAN1', 'DHDDS', 'GLIS2', 'ASH1L', 'PCSK5', 'SEL1L', 'CTSS', 'PTPN11', 'FGFR3', 'SCN1A', 'NOD2', 'ATP2A2', 'APOE').
     """
     gq = gene.strip().upper()
     dossier: Dict[str, Any] = {"gene": gq, "hits_by_paper": {}}
@@ -287,7 +289,11 @@ def search_gene_across_all_papers(gene: str) -> Dict[str, Any]:
                 qp_single.append({
                     "trait": tkey,
                     "group": r.get("group"),
+                    "log10_BF_flat": r.get("log10_BF_flat"),
                     "log10_BF_mono_unified": r.get("log10_BF_mono_unified"),
+                    "best_multimer_bf": r.get("best_multimer_bf"),
+                    "best_quat_ch": r.get("best_quat_ch"),
+                    "is_interchain_ppi": r.get("is_interchain_ppi"),
                     "log10_BF_quat_unified": r.get("log10_BF_quat_unified"),
                     "log10_BF_quat_beyond_mono": r.get("log10_BF_quat_beyond_mono"),
                     "dominant_channel": r.get("dominant_channel"),
@@ -487,12 +493,13 @@ def query_site_discoveries(
                     continue
                 item = dict(r)
                 item["trait_key"] = k
-                item["record_type"] = "single_gene_quaternary"
+                item["record_type"] = "multimer_only_discovery"
                 rows.append(item)
-        rows.sort(key=lambda r: float(r.get("log10_BF_quat_unified") or -99), reverse=True)
+        rows.sort(key=lambda r: float(r.get("best_multimer_bf") or r.get("log10_BF_quat_unified") or -99), reverse=True)
         return {
             "site_id": sid,
             "bf_threshold": qp.get("bf_threshold", 3.0),
+            "filter_rule": qp.get("filter_rule"),
             "coupled_ppi_gt3_count": 0,
             "max_observed_ppi_bf": qp.get("max_observed_ppi_bf", 2.72),
             "total_matching": len(rows),
@@ -807,12 +814,13 @@ def _run_stdio_loop() -> None:
 def _run_self_test() -> Dict[str, Any]:
     agents = list_paper_agents()
     assert agents["n_paper_agents"] == 7
+    dot1l = search_gene_across_all_papers("DOT1L")
+    assert "multimer-interface-metaregression" in dot1l["hits_by_paper"]
+    assert "spatial-metaregression" in dot1l["hits_by_paper"]
     pcsk5 = search_gene_across_all_papers("PCSK5")
-    assert "multimer-interface-metaregression" in pcsk5["hits_by_paper"]
     assert "mechanistic-spatial-metaregression" in pcsk5["hits_by_paper"]
     assert "spatial-metaregression" in pcsk5["hits_by_paper"]
     ptpn11 = search_gene_across_all_papers("PTPN11")
-    assert "multimer-interface-metaregression" in ptpn11["hits_by_paper"]
     assert "mechanistic-spatial-metaregression" in ptpn11["hits_by_paper"]
     assert "height-bayesian-metaregression" in ptpn11["hits_by_paper"]
     scn1a = search_gene_across_all_papers("SCN1A")
@@ -826,6 +834,7 @@ def _run_self_test() -> Dict[str, Any]:
         "status": "PASSED",
         "checks": {
             "n_paper_agents": agents["n_paper_agents"],
+            "dot1l_papers": list(dot1l["hits_by_paper"].keys()),
             "pcsk5_papers": list(pcsk5["hits_by_paper"].keys()),
             "ptpn11_papers": list(ptpn11["hits_by_paper"].keys()),
             "scn1a_papers": list(scn1a["hits_by_paper"].keys()),
