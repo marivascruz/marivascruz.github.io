@@ -16,7 +16,7 @@
     "tools": [
       {
         "name": "list_paper_agents",
-        "description": "List all seven Rivas Lab agentic AI websites with Paper2Agent MCP support, manuscript PDFs, and endpoints."
+        "description": "List all seven Rivas Lab agentic AI websites with Paper2Agent MCP support, interactive portals, and endpoints."
       },
       {
         "name": "get_paper_agent_details",
@@ -108,7 +108,6 @@
         ],
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": null,
-        "manuscript_pdf_url": "https://marivascruz.github.io/multimer-interface-metaregression/docs/multimer_interface_metaregression_manuscript.pdf",
         "portal_url": "https://marivascruz.github.io/multimer-interface-metaregression/",
         "repository_url": "https://github.com/marivascruz/multimer-interface-metaregression",
         "package_url": "https://github.com/marivascruz/multimer-interface-metaregression"
@@ -170,7 +169,7 @@
           },
           {
             "uri": "paper://multimer-interface-metaregression/manuscript-links",
-            "name": "Manuscript PDF, Portal & Code Links",
+            "name": "Portal & Code Links",
             "mimeType": "application/json"
           }
         ],
@@ -223,7 +222,6 @@
         ],
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": null,
-        "manuscript_pdf_url": "https://marivascruz.github.io/mechanistic-spatial-metaregression/docs/mechanistic_spatial_metaregression_manuscript.pdf",
         "portal_url": "https://marivascruz.github.io/mechanistic-spatial-metaregression/",
         "repository_url": "https://github.com/marivascruz/mechanistic-spatial-metaregression",
         "package_url": "https://github.com/marivascruz/mechanistic-spatial-metaregression"
@@ -285,7 +283,7 @@
           },
           {
             "uri": "paper://mechanistic-spatial-metaregression/manuscript-links",
-            "name": "Manuscript PDF, Portal, and Code Links",
+            "name": "Portal and Code Links",
             "mimeType": "application/json"
           }
         ],
@@ -338,7 +336,6 @@
         ],
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": "MEDRXIV/2026/369718",
-        "manuscript_pdf_url": "https://marivascruz.github.io/spatial-metaregression/docs/spatial_metaregression_manuscript.pdf",
         "portal_url": "https://marivascruz.github.io/spatial-metaregression/",
         "repository_url": "https://github.com/marivascruz/spatial-metaregression",
         "package_url": "https://github.com/marivascruz/sbmr"
@@ -453,7 +450,6 @@
         ],
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": null,
-        "manuscript_pdf_url": "https://marivascruz.github.io/bayesian-betabinom-metaregression/docs/bayesian_betabinom_metaregression_manuscript.pdf",
         "portal_url": "https://marivascruz.github.io/bayesian-betabinom-metaregression/",
         "repository_url": "https://github.com/marivascruz/bayesian-betabinom-metaregression",
         "package_url": "https://github.com/marivascruz/betabinom-metaregression"
@@ -562,7 +558,6 @@
         ],
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": null,
-        "manuscript_pdf_url": "https://marivascruz.github.io/height-bayesian-metaregression/docs/height_bayesian_metaregression_manuscript.pdf",
         "portal_url": "https://marivascruz.github.io/height-bayesian-metaregression/",
         "repository_url": "https://github.com/marivascruz/height-bayesian-metaregression",
         "package_url": "https://github.com/marivascruz/gaussian-metaregression"
@@ -671,7 +666,6 @@
         ],
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": "BIORXIV/2026/770872",
-        "manuscript_pdf_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf",
         "portal_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/",
         "repository_url": "https://github.com/marivascruz/bipex-bayesian-metaregression",
         "package_url": "https://github.com/marivascruz/betabinom-metaregression"
@@ -779,7 +773,6 @@
         ],
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": null,
-        "manuscript_pdf_url": "https://marivascruz.github.io/polygenic-risk-atlas/docs/Manuel_Rivas_813_PRS_Methodology.pdf",
         "portal_url": "https://marivascruz.github.io/polygenic-risk-atlas/",
         "repository_url": "https://github.com/marivascruz/polygenic-risk-atlas",
         "package_url": null

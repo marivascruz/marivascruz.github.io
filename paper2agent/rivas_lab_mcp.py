@@ -42,7 +42,6 @@ PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
         "paper_title": "Biological Assemblies, Protein-Protein and Nucleic-Acid Interfaces, and PAE-Weighted Three-Dimensional Spatial Meta-Regression Uncover Cross-Chain Disease Complexes Across 1.1 Million Exomes",
         "preprint_id": None,
         "site_url": "https://marivascruz.github.io/multimer-interface-metaregression/",
-        "manuscript_pdf": "https://marivascruz.github.io/multimer-interface-metaregression/docs/multimer_interface_metaregression_manuscript.pdf",
         "repo_url": "https://github.com/marivascruz/multimer-interface-metaregression",
         "package_url": "https://github.com/marivascruz/multimer-interface-metaregression",
         "metadata_url": "https://marivascruz.github.io/multimer-interface-metaregression/paper2agent/metadata.json",
@@ -56,7 +55,6 @@ PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
         "paper_title": "Mechanistic Three-Dimensional Spatial Bayesian Meta-Regression Disentangles Folding Stability, Functional Pockets, and Purifying Selection Across 1.1 Million Exomes",
         "preprint_id": None,
         "site_url": "https://marivascruz.github.io/mechanistic-spatial-metaregression/",
-        "manuscript_pdf": "https://marivascruz.github.io/mechanistic-spatial-metaregression/docs/mechanistic_spatial_metaregression_manuscript.pdf",
         "repo_url": "https://github.com/marivascruz/mechanistic-spatial-metaregression",
         "package_url": "https://github.com/marivascruz/mechanistic-spatial-metaregression",
         "metadata_url": "https://marivascruz.github.io/mechanistic-spatial-metaregression/paper2agent/metadata.json",
@@ -70,7 +68,6 @@ PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
         "paper_title": "Three-Dimensional Spatial Bayesian Meta-Regression on AlphaFold Structures Uncovers Missed Disease Signals",
         "preprint_id": "MEDRXIV/2026/369718",
         "site_url": "https://marivascruz.github.io/spatial-metaregression/",
-        "manuscript_pdf": "https://marivascruz.github.io/spatial-metaregression/docs/spatial_metaregression_manuscript.pdf",
         "repo_url": "https://github.com/marivascruz/spatial-metaregression",
         "package_url": "https://github.com/marivascruz/sbmr",
         "metadata_url": "https://marivascruz.github.io/spatial-metaregression/paper2agent/metadata.json",
@@ -84,7 +81,6 @@ PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
         "paper_title": "Covariate-Informed Bayesian Beta-Binomial Meta-Regression Eliminates Giant-Gene Drift and Uncovers Missed Rare-Variant Disease Genes",
         "preprint_id": None,
         "site_url": "https://marivascruz.github.io/bayesian-betabinom-metaregression/",
-        "manuscript_pdf": "https://marivascruz.github.io/bayesian-betabinom-metaregression/docs/bayesian_betabinom_metaregression_manuscript.pdf",
         "repo_url": "https://github.com/marivascruz/bayesian-betabinom-metaregression",
         "package_url": "https://github.com/marivascruz/betabinom-metaregression",
         "metadata_url": "https://marivascruz.github.io/bayesian-betabinom-metaregression/paper2agent/metadata.json",
@@ -98,7 +94,6 @@ PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
         "paper_title": "Exact Bayesian Gaussian Meta-Regression of 826,066 Exomes Uncovers 43 New Standing Height Genes",
         "preprint_id": None,
         "site_url": "https://marivascruz.github.io/height-bayesian-metaregression/",
-        "manuscript_pdf": "https://marivascruz.github.io/height-bayesian-metaregression/docs/height_bayesian_metaregression_manuscript.pdf",
         "repo_url": "https://github.com/marivascruz/height-bayesian-metaregression",
         "package_url": "https://github.com/marivascruz/gaussian-metaregression",
         "metadata_url": "https://marivascruz.github.io/height-bayesian-metaregression/paper2agent/metadata.json",
@@ -112,7 +107,6 @@ PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
         "paper_title": "Bayesian Beta-Binomial Meta-Regression Uncovers Calcium-Clearance and Valproate-Complex Risk Genes in Bipolar Disorder",
         "preprint_id": "BIORXIV/2026/770872",
         "site_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/",
-        "manuscript_pdf": "https://marivascruz.github.io/bipex-bayesian-metaregression/docs/bipex_bayesian_metaregression_manuscript.pdf",
         "repo_url": "https://github.com/marivascruz/bipex-bayesian-metaregression",
         "package_url": "https://github.com/marivascruz/betabinom-metaregression",
         "metadata_url": "https://marivascruz.github.io/bipex-bayesian-metaregression/paper2agent/metadata.json",
@@ -126,7 +120,6 @@ PAPER_AGENTS: Dict[str, Dict[str, Any]] = {
         "paper_title": "Whole-Genome GRCh38 Sparse Polygenic Risk Evaluation Across 813 Traits with 1000 Genomes PC1-10 Ancestry Calibration",
         "preprint_id": None,
         "site_url": "https://marivascruz.github.io/polygenic-risk-atlas/",
-        "manuscript_pdf": "https://marivascruz.github.io/polygenic-risk-atlas/docs/Manuel_Rivas_813_PRS_Methodology.pdf",
         "repo_url": "https://github.com/marivascruz/polygenic-risk-atlas",
         "package_url": None,
         "metadata_url": "https://marivascruz.github.io/polygenic-risk-atlas/paper2agent/metadata.json",
@@ -176,7 +169,7 @@ def _vol_to_diam(vol_a3: Optional[float]) -> Optional[float]:
 # =========================================================================
 
 def list_paper_agents() -> Dict[str, Any]:
-    """List all seven Rivas Lab agentic AI websites with Paper2Agent MCP support, manuscript PDFs, and endpoints."""
+    """List all seven Rivas Lab agentic AI websites with Paper2Agent MCP support, interactive portals, and endpoints."""
     return {
         "hub": "Rivas Lab Paper2Agent Hub (Stanford DBDS)",
         "hub_url": f"{HUB_BASE_URL}/#paper2agent",
