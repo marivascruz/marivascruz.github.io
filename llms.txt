@@ -17,25 +17,25 @@ mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/ma
 - **Paralog 3D Meta-Regression v2: 100% Pure-Bayesian Multi-Scale Kabsch 3D Superposition, PIP % & Clinical OR / cm Inference Across >1.1 Million Exomes (BF >= 1,000x / log10 BF >= 3.0)**
   - Portal: https://marivascruz.github.io/paralog-3d-metaregression/
   - Illustrated Short Research Article (Figures 1–4 & Verified Results): https://marivascruz.github.io/paralog-3d-metaregression/#article
-  - Short Technical Writeup (PDF, 7 pp.): https://marivascruz.github.io/paralog-3d-metaregression/paper/paralog_3d_metaregression_technical_writeup.pdf
+  - Short Technical Writeup (PDF, 9 pp.): https://marivascruz.github.io/paralog-3d-metaregression/paper/paralog_3d_metaregression_technical_writeup.pdf
   - Data Bundle (JSON): https://marivascruz.github.io/paralog-3d-metaregression/data/paralog_v2_bundle.json
   - Editorial Figures Manifest: https://marivascruz.github.io/paralog-3d-metaregression/figures/figures_manifest.json
   - 3Blue1Brown 8-Chapter Video Manifest: https://marivascruz.github.io/paralog-3d-metaregression/video/video_manifest.json
 - **Biological Assemblies, PPI/DNA Interfaces, and PAE-Weighted 3D Spatial Bayesian Meta-Regression — Strictly Multimer/PPI-Only Discoveries at log10 BF > 3.0 Missed by Solo-Gene Flat & Monomer 3D (8 Discoveries: 5 Inter-Chain PPI/Homomer/Interface + 3 PAE Rigid Domains, 1/71,268 Null FP, 0 Coupled PPIs > 3.0, 8 Live 3D Assemblies)**
   - Portal: https://marivascruz.github.io/multimer-interface-metaregression/
-  - Short Technical Writeup (PDF, 8 pp.): https://marivascruz.github.io/multimer-interface-metaregression/paper/multimer_interface_technical_writeup.pdf
+  - Short Technical Writeup (PDF, 9 pp.): https://marivascruz.github.io/multimer-interface-metaregression/paper/multimer_interface_technical_writeup.pdf
   - Paper2Agent Metadata: https://marivascruz.github.io/multimer-interface-metaregression/paper2agent/metadata.json
   - Site llms.txt: https://marivascruz.github.io/multimer-interface-metaregression/llms.txt
   - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/multimer-interface-metaregression/main/paper2agent/src/multimer_interface_mcp.py
 - **Mechanistic Three-Dimensional Spatial Bayesian Meta-Regression (RaSP ddG + ESM-1b LLR + AF) Strictly at log10 BF > 3.0 (231 Primary Hits, +13 Rescued vs NS, +7 New vs v2, 3/71,268 Null FP, 52 Zero-Empty-Pocket 3D Structures)**
   - Portal: https://marivascruz.github.io/mechanistic-spatial-metaregression/
-  - Short Technical Writeup (PDF, 8 pp.): https://marivascruz.github.io/mechanistic-spatial-metaregression/paper/mechanistic_spatial_technical_writeup.pdf
+  - Short Technical Writeup (PDF, 9 pp.): https://marivascruz.github.io/mechanistic-spatial-metaregression/paper/mechanistic_spatial_technical_writeup.pdf
   - Paper2Agent Metadata: https://marivascruz.github.io/mechanistic-spatial-metaregression/paper2agent/metadata.json
   - Site llms.txt: https://marivascruz.github.io/mechanistic-spatial-metaregression/llms.txt
   - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/mechanistic-spatial-metaregression/main/paper2agent/src/mechanistic_spatial_mcp.py
 - **Three-Dimensional Spatial Bayesian Meta-Regression on AlphaFold Structures — Strictly 3D-Rescued Signals (3D > 3.0 & Non-Spatial <= 3.0; 29 Rescued Genes, 28 Zero-Empty-Pocket 3D Structures, 0/70,623 Cond Null FP)**
   - Portal: https://marivascruz.github.io/spatial-metaregression/
-  - Short Technical Writeup (PDF, 8 pp.): https://marivascruz.github.io/spatial-metaregression/paper/spatial_metaregression_technical_writeup.pdf
+  - Short Technical Writeup (PDF, 9 pp.): https://marivascruz.github.io/spatial-metaregression/paper/spatial_metaregression_technical_writeup.pdf
   - Paper2Agent Metadata: https://marivascruz.github.io/spatial-metaregression/paper2agent/metadata.json
   - Site llms.txt: https://marivascruz.github.io/spatial-metaregression/llms.txt
   - Standalone MCP Server: https://raw.githubusercontent.com/marivascruz/spatial-metaregression/main/paper2agent/src/spatial_metaregression_mcp.py
