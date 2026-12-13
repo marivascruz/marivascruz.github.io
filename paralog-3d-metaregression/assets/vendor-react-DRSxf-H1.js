@@ -1,4 +1,4 @@
-import{r as yc}from"./vendor-lucide-DJCxFAVn.js";var hi={exports:{}},ve={},yi={exports:{}},gi={};/**
+import{r as yc}from"./vendor-lucide-CSG5r0sV.js";var hi={exports:{}},ve={},yi={exports:{}},gi={};/**
  * @license React
  * scheduler.production.min.js
  *

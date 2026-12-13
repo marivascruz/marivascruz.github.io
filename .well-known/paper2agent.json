@@ -5,7 +5,7 @@
   "author": "Manuel A. Rivas",
   "affiliation": "Department of Biomedical Data Science, Stanford University",
   "inspired_by": "Paper2Agent (Miao & Zou, Stanford University; github.com/jmiao24/Paper2Agent)",
-  "updated_at": "2026-12-12T19:37:35Z",
+  "updated_at": "2026-12-13T02:53:22Z",
   "unified_mcp_server": {
     "server_name": "rivas-lab-paper2agent",
     "version": "1.2.0",
@@ -65,7 +65,7 @@
     ],
     "validation": {
       "status": "PASSED",
-      "verified_at": "2026-12-12T19:37:35Z",
+      "verified_at": "2026-12-13T02:53:22Z",
       "self_test_checks": {
         "n_paper_agents": 7,
         "dot1l_papers": [
@@ -108,6 +108,7 @@
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": null,
         "portal_url": "https://marivascruz.github.io/multimer-interface-metaregression/",
+        "technical_pdf_url": "https://marivascruz.github.io/multimer-interface-metaregression/paper/multimer_interface_technical_writeup.pdf",
         "repository_url": "https://github.com/marivascruz/multimer-interface-metaregression",
         "package_url": "https://github.com/marivascruz/multimer-interface-metaregression"
       },
@@ -224,6 +225,7 @@
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": null,
         "portal_url": "https://marivascruz.github.io/mechanistic-spatial-metaregression/",
+        "technical_pdf_url": "https://marivascruz.github.io/mechanistic-spatial-metaregression/paper/mechanistic_spatial_technical_writeup.pdf",
         "repository_url": "https://github.com/marivascruz/mechanistic-spatial-metaregression",
         "package_url": "https://github.com/marivascruz/mechanistic-spatial-metaregression"
       },
@@ -338,6 +340,7 @@
         "affiliation": "Department of Biomedical Data Science, Stanford University",
         "preprint_id": "MEDRXIV/2026/369718",
         "portal_url": "https://marivascruz.github.io/spatial-metaregression/",
+        "technical_pdf_url": "https://marivascruz.github.io/spatial-metaregression/paper/spatial_metaregression_technical_writeup.pdf",
         "repository_url": "https://github.com/marivascruz/spatial-metaregression",
         "package_url": "https://github.com/marivascruz/sbmr"
       },
