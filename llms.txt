@@ -1,6 +1,6 @@
 # Manuel A. Rivas — Stanford DBDS Research Portal & Paper2Agent Hub
 
-> Eight interactive Agentic AI genomic discovery websites, including Paralog 3D Meta-Regression v2 and seven verified Model Context Protocol (MCP) Paper2Agent servers.
+> Nine interactive Agentic AI genomic discovery websites, including Codon- & Context-Aware Selection HMM (CC-HMM) for Epilepsy, Paralog 3D Meta-Regression v2, and seven verified Model Context Protocol (MCP) Paper2Agent servers.
 
 - Main Portal: https://marivascruz.github.io/
 - Paper2Agent Hub UI: https://marivascruz.github.io/#paper2agent
@@ -14,6 +14,11 @@ mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/ma
 ```
 
 ## Agentic AI Websites & Individual Paper2Agent Endpoints
+- **Codon- and Context-Aware Selection HMM (CC-HMM) for Rare-Variant Epilepsy Discovery: Forensic Audit of 2-bp Nucleotide HMMs, Synonymous Negative-Control Confounding, and Unified WLS / Daniels-SPA / Exact Bayesian Beta-Binomial Meta-Regression (bbmr)**
+  - Portal: https://marivascruz.github.io/codon-context-hmm-epilepsy/
+  - Illustrated Short Research Article & Figures 1–6: https://marivascruz.github.io/codon-context-hmm-epilepsy/#article
+  - Technical Report (PDF, 10 pp. with Illustrative HMM Architecture Diagram): https://marivascruz.github.io/codon-context-hmm-epilepsy/paper/codon_context_hmm_epilepsy_technical_report.pdf
+  - Portal Data Bundle (JSON): https://marivascruz.github.io/codon-context-hmm-epilepsy/data/cchmm_portal_data.json
 - **Paralog 3D Meta-Regression v2: 100% Pure-Bayesian Multi-Scale Kabsch 3D Superposition, PIP % & Clinical OR / cm Inference Across >1.1 Million Exomes (BF >= 1,000x / log10 BF >= 3.0)**
   - Portal: https://marivascruz.github.io/paralog-3d-metaregression/
   - Illustrated Short Research Article (Figures 1–4 & Verified Results): https://marivascruz.github.io/paralog-3d-metaregression/#article

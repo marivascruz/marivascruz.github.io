@@ -1074,6 +1074,7 @@
           </div>
         </a>
         <nav>
+          <a href="./codon-context-hmm-epilepsy/" style="color: #2dd4bf">CC-HMM Epilepsy</a>
           <a href="./paralog-3d-metaregression/" style="color: #fbbf24">Paralog 3D v2</a>
           <a href="#ai-sites">Gemini AI Agent Sites</a>
           <a href="#paper2agent" style="color: #d8b4fe">Paper2Agent MCP</a>
@@ -1241,6 +1242,113 @@
         </p>
 
         <div class="agent-grid">
+          <!-- CARD 0000: CODON- & CONTEXT-AWARE SELECTION HMM (CC-HMM) -->
+          <article class="agent-card teal-accent" style="border-color: rgba(45, 212, 191, 0.44)">
+            <div class="agent-banner">
+              <svg
+                viewBox="0 0 480 128"
+                width="100%"
+                role="img"
+                aria-label="Codon- and Context-Aware Selection HMM (CC-HMM) constraint validation, synonymous null calibration, and BBMR epilepsy discovery diagram"
+              >
+                <rect x="0" y="0" width="480" height="128" fill="#070b15" />
+                <text x="12" y="20" fill="#2dd4bf" font-family="JetBrains Mono" font-size="9.8" font-weight="700">
+                  CC-HMM (K=6) • 32 Trinuc Hazards · 19,070 Transcripts · Exact BBMR
+                </text>
+                <g transform="translate(12, 36)">
+                  <text x="0" y="10" fill="#5eead4" font-family="JetBrains Mono" font-size="9.5" font-weight="700">gnomAD v4 MTR R²</text>
+                  <rect x="174" y="1" width="142" height="10" rx="5" fill="#1e293b" />
+                  <rect x="174" y="1" width="78" height="10" rx="5" fill="#fb923c" opacity="0.55" />
+                  <rect x="174" y="1" width="136" height="10" rx="5" fill="#2dd4bf" />
+                  <text x="324" y="10" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">0.313 → 0.572</text>
+
+                  <text x="0" y="32" fill="#38bdf8" font-family="JetBrains Mono" font-size="9.5" font-weight="700">AM RGC-Inv AUROC</text>
+                  <rect x="174" y="23" width="142" height="10" rx="5" fill="#1e293b" />
+                  <rect x="174" y="23" width="84" height="10" rx="5" fill="#fb923c" opacity="0.55" />
+                  <rect x="174" y="23" width="132" height="10" rx="5" fill="#38bdf8" />
+                  <text x="324" y="32" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">0.563 → 0.700</text>
+
+                  <text x="0" y="54" fill="#fb7185" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Syn Null (53k Genes)</text>
+                  <rect x="174" y="45" width="142" height="10" rx="5" fill="#1e293b" />
+                  <rect x="174" y="45" width="142" height="10" rx="5" fill="#34d399" />
+                  <text x="324" y="54" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">109 → 0 exome FP</text>
+
+                  <text x="0" y="76" fill="#c084fc" font-family="JetBrains Mono" font-size="9.5" font-weight="700">BBMR M3+ &amp; Giant Null</text>
+                  <rect x="174" y="67" width="142" height="10" rx="5" fill="#1e293b" />
+                  <rect x="174" y="67" width="138" height="10" rx="5" fill="#c084fc" />
+                  <text x="324" y="76" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">70.4% · 0/71 TTN</text>
+                </g>
+              </svg>
+            </div>
+            <div class="agent-body">
+              <div class="agent-meta">
+                <span class="agent-tag badge-teal">Gemini AI Agent Site · CC-HMM Epilepsy</span>
+                <span class="font-mono" style="font-size: 11px; color: #2dd4bf">● LIVE · NEW</span>
+              </div>
+              <h3 class="agent-title">Codon- &amp; Context-Aware Selection HMM (CC-HMM)</h3>
+              <div class="agent-subtitle" style="color: var(--teal)">
+                Forensic Audit of 2-bp Nucleotide HMMs, Exact Wobble-Base Immunity &amp; Unified WLS / Daniels-SPA / Exact BBMR Epilepsy Discovery
+              </div>
+              <p class="agent-desc">
+                Audits the published 2-bp overlapping nucleotide HMM (Aguilar et al., <em>AJHG</em> 2027),
+                exposing unconverged <code>3.13 bp</code> (1.04-codon) fragmentation and
+                RGC-ME/Epi25 control-overlap confounding (<strong>109 suggestive &amp; 11 exome-wide FPs on
+                53,409 neutral synonymous genes</strong>; <code>z = +14.6</code>). Using the
+                <strong>exact same RGC-ME binary coding observations</strong>, CC-HMM models
+                <code>19,070</code> independent transcripts at the codon level with <code>32</code>
+                <code>chr2</code>-learned trinucleotide hazards (12× CpG range), exact genetic-code
+                Poisson-survival emissions (<code>LR = 1.0</code> on 4-fold wobble sites), and 6 multi-scale
+                domain states (<code>23–1,008 aa</code>). Nearly doubles gnomAD v4 MTR
+                <code>R²</code> (<code>0.313 → 0.572</code>), lifts RGC-invariant AlphaMissense AUROC
+                (<code>0.563 → 0.700</code>) and Epi25 control replication (<strong>13.3× ΔLL</strong>),
+                eliminates synonymous bias, and lifts exact <code>bbmr</code> <code>M3+</code> precision
+                <strong>4.4×–4.5× (up to 70.4%; Top-50 26/50)</strong> — discovering
+                <code>GRIN2A</code>, boosting <code>SCN8A</code> (&gt;11× BF) &amp; <code>GRIK5</code>,
+                and keeping <strong>0 / 71 giant-gene FPs</strong> (<code>TTN = −0.82</code>).
+              </p>
+              <div class="kpi-pills">
+                <span class="kpi-pill">MTR R² 0.313 → 0.572</span>
+                <span class="kpi-pill">AM RGC-Inv 0.563 → 0.700</span>
+                <span class="kpi-pill">13.3× Epi25 Control ΔLL</span>
+                <span class="kpi-pill">Syn Null: 0 Exome FPs</span>
+                <span class="kpi-pill">BBMR M3+ 70.4% (4.5×)</span>
+                <span class="kpi-pill">0 / 71 Giant FPs (TTN −0.82)</span>
+                <span class="kpi-pill">Live SCN1A &amp; Codon Lab</span>
+                <span class="kpi-pill">10-Page Technical PDF</span>
+              </div>
+              <div class="agent-actions">
+                <a
+                  href="./codon-context-hmm-epilepsy/"
+                  class="btn btn-sm"
+                  style="background: linear-gradient(135deg, #2dd4bf, #0ea5e9); color: #060913"
+                >
+                  Launch CC-HMM Portal →
+                </a>
+                <a
+                  href="./codon-context-hmm-epilepsy/#article"
+                  class="btn btn-outline btn-sm"
+                  style="border-color: rgba(45, 212, 191, 0.52); color: #5eead4"
+                >
+                  Read Short Article →
+                </a>
+                <a
+                  href="./codon-context-hmm-epilepsy/paper/codon_context_hmm_epilepsy_technical_report.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn btn-cardinal btn-sm"
+                >
+                  Technical PDF ↗
+                </a>
+                <a
+                  href="./codon-context-hmm-epilepsy/#scn1a"
+                  class="btn btn-outline btn-sm"
+                >
+                  SCN1A Explorer →
+                </a>
+              </div>
+            </div>
+          </article>
+
           <!-- CARD 000: PARALOG 3D META-REGRESSION v2 (log10 BF >= 3.0) -->
           <article class="agent-card gold-accent" style="border-color: rgba(250, 204, 21, 0.42)">
             <div class="agent-banner">
@@ -2329,6 +2437,30 @@
 
         <div class="repo-grid" id="repoGrid">
           <a
+            href="./codon-context-hmm-epilepsy/"
+            class="repo-card"
+            data-cats="ai-agent meta ai"
+          >
+            <div>
+              <div class="repo-head">
+                <span class="repo-org">marivascruz · Live Site &amp; Technical Report</span>
+                <span class="font-mono" style="font-size: 10.5px; color: #2dd4bf">NEW · CC-HMM EPILEPSY</span>
+              </div>
+              <div class="repo-name">codon-context-hmm-epilepsy</div>
+              <p class="repo-desc">
+                Codon- and Context-Aware Selection HMM (32 chr2-learned trinucleotide hazards, exact
+                genetic-code Poisson-survival emissions, 6 multi-scale states): doubles gnomAD MTR R²
+                (0.31→0.57), eliminates 109 synonymous null FPs, and yields 4.5× BBMR M3+ epilepsy
+                precision (70.4%; GRIN2A, SCN8A, GRIK5; 0/71 giant FPs).
+              </p>
+            </div>
+            <div class="repo-foot" style="color: #5eead4">
+              <span>marivascruz.github.io/codon-context-hmm-epilepsy</span>
+              <span>→</span>
+            </div>
+          </a>
+
+          <a
             href="./paralog-3d-metaregression/"
             class="repo-card"
             data-cats="ai-agent meta ai"
@@ -2704,6 +2836,7 @@
           Biomedical Data Science, Stanford University School of Medicine
         </div>
         <div class="footer-links">
+          <a href="./codon-context-hmm-epilepsy/">CC-HMM Epilepsy Portal</a>
           <a href="./paralog-3d-metaregression/">Paralog 3D v2 Portal</a>
           <a href="https://rivaslab.stanford.edu" target="_blank" rel="noreferrer">rivaslab.stanford.edu</a>
           <a href="#paper2agent">Paper2Agent MCP</a>
