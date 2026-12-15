@@ -1,6 +1,6 @@
 # Manuel A. Rivas — Stanford DBDS Research Portal & Paper2Agent Hub
 
-> Nine interactive Agentic AI genomic discovery websites, including Codon- & Context-Aware Selection HMM (CC-HMM) for Epilepsy, Paralog 3D Meta-Regression v2, and seven verified Model Context Protocol (MCP) Paper2Agent servers.
+> Ten interactive Agentic AI genomic discovery websites, including Multi-Pocket & Bidirectional 3D Spatial Meta-Regression (SuSiE-3D + SKAT-3D), Codon- & Context-Aware Selection HMM (CC-HMM) for Epilepsy, Paralog 3D Meta-Regression v2, and seven verified Model Context Protocol (MCP) Paper2Agent servers.
 
 - Main Portal: https://marivascruz.github.io/
 - Paper2Agent Hub UI: https://marivascruz.github.io/#paper2agent
@@ -14,6 +14,11 @@ mkdir -p ~/.rivas-paper2agent && curl -fsSL https://raw.githubusercontent.com/ma
 ```
 
 ## Agentic AI Websites & Individual Paper2Agent Endpoints
+- **Multi-Pocket & Bidirectional 3D Spatial Bayesian Meta-Regression (SuSiE-3D + SKAT-3D) on AlphaFold v6 Structures at log10 BF > 3.0 (5 Strictly New Multi-Variant Rescues led by EEF1A2 +3.54 Missed by All 5 Prior Pipelines & ADAMTS2 +3.14; 6 Multi-CS/Opposing Dissections incl. FGFR3 3 CS & FBN1 Marfan vs TB5; 0/70,715 Δ/SKAT/nCS≥2 Null FP; 11-Gene Live 3D Studio)**
+  - Portal: https://marivascruz.github.io/susie-3d-bidirectional/
+  - Repository: https://github.com/marivascruz/susie-3d-bidirectional
+  - Technical Report (PDF, 9 pp. with Mathematical Framework, Notation Table & 5 Figures): https://marivascruz.github.io/susie-3d-bidirectional/paper/susie3d_bidirectional_technical_report.pdf
+  - 11-Gene 3D Portal Data Bundle (JSON): https://marivascruz.github.io/susie-3d-bidirectional/data/susie3d_portal_data.json
 - **Codon- and Context-Aware Selection HMM (CC-HMM) for Rare-Variant Epilepsy Discovery: Forensic Audit of 2-bp Nucleotide HMMs, Synonymous Negative-Control Confounding, and Unified WLS / Daniels-SPA / Exact Bayesian Beta-Binomial Meta-Regression (bbmr)**
   - Portal: https://marivascruz.github.io/codon-context-hmm-epilepsy/
   - Illustrated Short Research Article & Figures 1–6: https://marivascruz.github.io/codon-context-hmm-epilepsy/#article
